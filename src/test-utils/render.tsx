@@ -1,14 +1,11 @@
-import type { ReactElement } from 'react';
-import { render, renderHook } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import type { ReactElement } from 'react'
+import { render, renderHook } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
-import { TestProviders } from './providers';
-import type {
-  RenderHookWithProvidersOptions,
-  RenderWithProvidersOptions,
-} from './types';
+import { TestProviders } from './providers'
+import type { RenderHookWithProvidersOptions, RenderWithProvidersOptions } from './types'
 
-export { createTestClient } from './providers';
+export { createTestClient } from './providers'
 
 export const renderWithProviders = (
   ui: ReactElement,
@@ -19,23 +16,19 @@ export const renderWithProviders = (
     ...renderOptions
   }: RenderWithProvidersOptions = {},
 ) => {
-  const user = userEvent.setup();
+  const user = userEvent.setup()
 
   const result = render(ui, {
     wrapper: ({ children }) => (
-      <TestProviders
-        initialPath={initialPath}
-        routePath={routePath}
-        workspaceId={workspaceId}
-      >
+      <TestProviders initialPath={initialPath} routePath={routePath} workspaceId={workspaceId}>
         {children}
       </TestProviders>
     ),
     ...renderOptions,
-  });
+  })
 
-  return { user, ...result };
-};
+  return { user, ...result }
+}
 
 export const renderHookWithProviders = <Result, Props>(
   hook: (props: Props) => Result,
@@ -48,16 +41,12 @@ export const renderHookWithProviders = <Result, Props>(
 ) =>
   renderHook(hook, {
     wrapper: ({ children }) => (
-      <TestProviders
-        initialPath={initialPath}
-        routePath={routePath}
-        workspaceId={workspaceId}
-      >
+      <TestProviders initialPath={initialPath} routePath={routePath} workspaceId={workspaceId}>
         {children}
       </TestProviders>
     ),
     ...hookOptions,
-  });
+  })
 
 export {
   screen,
@@ -66,5 +55,5 @@ export {
   waitForElementToBeRemoved,
   within,
   act,
-} from '@testing-library/react';
-export { default as userEvent } from '@testing-library/user-event';
+} from '@testing-library/react'
+export { default as userEvent } from '@testing-library/user-event'

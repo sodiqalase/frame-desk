@@ -1,12 +1,5 @@
-import * as React from 'react';
-import {
-  Button,
-  Menu,
-  MenuItem,
-  MenuTrigger,
-  Popover,
-  Separator,
-} from 'react-aria-components';
+import * as React from 'react'
+import { Button, Menu, MenuItem, MenuTrigger, Popover, Separator } from 'react-aria-components'
 import type {
   ButtonProps,
   MenuItemProps,
@@ -14,12 +7,12 @@ import type {
   MenuTriggerProps,
   PopoverProps,
   SeparatorProps,
-} from 'react-aria-components';
+} from 'react-aria-components'
 
-import { cn } from '@/shared/lib/cn';
+import { cn } from '@/shared/lib/cn'
 
-export const DropdownMenu = (props: MenuTriggerProps) => <MenuTrigger {...props} />;
-DropdownMenu.displayName = 'DropdownMenu';
+export const DropdownMenu = (props: MenuTriggerProps) => <MenuTrigger {...props} />
+DropdownMenu.displayName = 'DropdownMenu'
 
 export const DropdownMenuTrigger = ({
   className,
@@ -36,14 +29,13 @@ export const DropdownMenuTrigger = ({
     )}
     {...props}
   />
-);
-DropdownMenuTrigger.displayName = 'DropdownMenuTrigger';
+)
+DropdownMenuTrigger.displayName = 'DropdownMenuTrigger'
 
-interface DropdownMenuContentProps<T extends object>
-  extends Omit<MenuProps<T>, 'children'> {
-  children: React.ReactNode;
-  popoverClassName?: string;
-  popoverProps?: Omit<PopoverProps, 'children'>;
+interface DropdownMenuContentProps<T extends object> extends Omit<MenuProps<T>, 'children'> {
+  children: React.ReactNode
+  popoverClassName?: string
+  popoverProps?: Omit<PopoverProps, 'children'>
 }
 
 export const DropdownMenuContent = <T extends object>({
@@ -63,15 +55,12 @@ export const DropdownMenuContent = <T extends object>({
       popoverClassName,
     )}
   >
-    <Menu
-      className={cn('p-1.5 outline-none', className)}
-      {...menuProps}
-    >
+    <Menu className={cn('p-1.5 outline-none', className)} {...menuProps}>
       {children}
     </Menu>
   </Popover>
-);
-DropdownMenuContent.displayName = 'DropdownMenuContent';
+)
+DropdownMenuContent.displayName = 'DropdownMenuContent'
 
 export const DropdownMenuItem = ({
   className,
@@ -80,7 +69,7 @@ export const DropdownMenuItem = ({
 }: MenuItemProps & { className?: string }) => (
   <MenuItem
     className={cn(
-      'flex cursor-pointer select-none items-center gap-2 rounded-md px-3 py-2 text-sm text-body outline-none',
+      'flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm text-body outline-none select-none',
       'hover:bg-sidebar-accent focus:bg-sidebar-accent',
       'data-[focused]:bg-sidebar-accent',
       'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
@@ -90,16 +79,13 @@ export const DropdownMenuItem = ({
   >
     {children}
   </MenuItem>
-);
-DropdownMenuItem.displayName = 'DropdownMenuItem';
+)
+DropdownMenuItem.displayName = 'DropdownMenuItem'
 
 export const DropdownMenuSeparator = ({
   className,
   ...props
 }: SeparatorProps & { className?: string }) => (
-  <Separator
-    className={cn('-mx-1 my-1 border-t border-border', className)}
-    {...props}
-  />
-);
-DropdownMenuSeparator.displayName = 'DropdownMenuSeparator';
+  <Separator className={cn('-mx-1 my-1 border-t border-border', className)} {...props} />
+)
+DropdownMenuSeparator.displayName = 'DropdownMenuSeparator'

@@ -1,4 +1,4 @@
-import { Eye, FileText, MoreHorizontal } from 'lucide-react';
+import { Eye, FileText, MoreHorizontal } from 'lucide-react'
 
 import {
   Table,
@@ -7,34 +7,34 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/design-system/components/table/table';
-import { Pagination } from '@/design-system/components/pagination/pagination';
+} from '@/design-system/components/table/table'
+import { Pagination } from '@/design-system/components/pagination/pagination'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/design-system/components/dropdown-menu/dropdown-menu';
-import { contentTypeLabels, processingStatus } from '@/modules/content/shared/constants';
-import type { ContentItem } from '@/modules/content/shared/types';
-import { ContentStatusBadge } from '../content-status-badge/content-status-badge';
-import type { ContentTableProps } from './types';
+} from '@/design-system/components/dropdown-menu/dropdown-menu'
+import { contentTypeLabels, processingStatus } from '@/modules/content/shared/constants'
+import type { ContentItem } from '@/modules/content/shared/types'
+import { ContentStatusBadge } from '../content-status-badge/content-status-badge'
+import type { ContentTableProps } from './types'
 
-const DEFAULT_SKELETON_ROWS = 10;
+const DEFAULT_SKELETON_ROWS = 10
 
 const formatDate = (iso: string): string =>
   new Intl.DateTimeFormat('en-GB', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
-  }).format(new Date(iso));
+  }).format(new Date(iso))
 
 const RowActions = ({
   item,
   onRowPress,
 }: {
-  item: ContentItem;
-  onRowPress: (item: ContentItem) => void;
+  item: ContentItem
+  onRowPress: (item: ContentItem) => void
 }) => (
   <DropdownMenu>
     <DropdownMenuTrigger aria-label={`Actions for ${item.title}`}>
@@ -47,7 +47,7 @@ const RowActions = ({
       </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
-);
+)
 
 const SkeletonRow = ({ index }: { index: number }) => (
   <TableRow id={`skel-${index}`} className="pointer-events-none select-none">
@@ -74,14 +74,14 @@ const SkeletonRow = ({ index }: { index: number }) => (
     </TableCell>
     <TableCell aria-hidden="true" />
   </TableRow>
-);
+)
 
 const EmptyBodyState = ({
   hasFilters,
   onClearFilters,
 }: {
-  hasFilters: boolean;
-  onClearFilters: () => void;
+  hasFilters: boolean
+  onClearFilters: () => void
 }) => (
   <div className="flex flex-col items-center justify-center py-20 text-center">
     <p className="text-sm font-medium text-heading">
@@ -95,28 +95,25 @@ const EmptyBodyState = ({
     {hasFilters && (
       <button
         onClick={onClearFilters}
-        className="mt-3 rounded text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="mt-3 rounded text-sm font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
       >
         Clear filters
       </button>
     )}
   </div>
-);
+)
 
 const ErrorBodyState = ({ onRetry }: { onRetry: () => void }) => (
-  <div
-    role="alert"
-    className="flex flex-col items-center justify-center py-20 text-center"
-  >
+  <div role="alert" className="flex flex-col items-center justify-center py-20 text-center">
     <p className="text-sm font-medium text-error">Failed to load content</p>
     <button
       onClick={onRetry}
-      className="mt-3 rounded-md bg-primary px-4 py-1.5 text-xs font-medium text-white hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="mt-3 rounded-md bg-primary px-4 py-1.5 text-xs font-medium text-white hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
     >
       Try again
     </button>
   </div>
-);
+)
 
 export const ContentTable = ({
   items,
@@ -133,14 +130,14 @@ export const ContentTable = ({
   onPageChange,
   onPageSizeChange,
 }: ContentTableProps) => {
-  const showPagination = !isLoading && !isError && items.length > 0;
+  const showPagination = !isLoading && !isError && items.length > 0
 
   const emptyState = isLoading
     ? undefined
     : () => {
-        if (isError) return <ErrorBodyState onRetry={onRetry} />;
-        return <EmptyBodyState hasFilters={hasFilters} onClearFilters={onClearFilters} />;
-      };
+        if (isError) return <ErrorBodyState onRetry={onRetry} />
+        return <EmptyBodyState hasFilters={hasFilters} onClearFilters={onClearFilters} />
+      }
 
   return (
     <div>
@@ -162,9 +159,7 @@ export const ContentTable = ({
 
         <TableBody renderEmptyState={emptyState}>
           {isLoading
-            ? Array.from({ length: skeletonRows }, (_, i) => (
-                <SkeletonRow key={i} index={i} />
-              ))
+            ? Array.from({ length: skeletonRows }, (_, i) => <SkeletonRow key={i} index={i} />)
             : items.map((item) => (
                 <TableRow
                   key={item.id}
@@ -192,9 +187,7 @@ export const ContentTable = ({
                       )}
 
                       <div className="flex min-w-0 flex-col gap-0.5">
-                        <span className="truncate font-medium text-heading">
-                          {item.title}
-                        </span>
+                        <span className="truncate font-medium text-heading">{item.title}</span>
                         {item.processingStatus === processingStatus.Processing && (
                           <span
                             className="text-2xs text-warning"
@@ -215,13 +208,11 @@ export const ContentTable = ({
                     <ContentStatusBadge status={item.publicationStatus} />
                   </TableCell>
 
-                  <TableCell className="capitalize text-muted">
+                  <TableCell className="text-muted capitalize">
                     {item.visibility.toLowerCase()}
                   </TableCell>
 
-                  <TableCell className="text-muted">
-                    {formatDate(item.lastUpdatedAt)}
-                  </TableCell>
+                  <TableCell className="text-muted">{formatDate(item.lastUpdatedAt)}</TableCell>
 
                   <TableCell className="w-12 pr-2">
                     <RowActions item={item} onRowPress={onRowPress} />
@@ -243,5 +234,5 @@ export const ContentTable = ({
         </div>
       )}
     </div>
-  );
-};
+  )
+}

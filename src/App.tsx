@@ -1,1 +1,1 @@
-export { App as default } from './app/app';
+export { App as default } from './app/app'

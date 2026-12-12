@@ -1,18 +1,15 @@
-import { ChevronRight, FileText } from 'lucide-react';
+import { ChevronRight, FileText } from 'lucide-react'
 
-import { Pagination } from '@/design-system/components/pagination/pagination';
-import { contentTypeLabels, processingStatus } from '@/modules/content/shared/constants';
-import type { ContentItem } from '@/modules/content/shared/types';
-import { ContentStatusBadge } from '../content-status-badge/content-status-badge';
-import type { ContentCardListProps } from './types';
+import { Pagination } from '@/design-system/components/pagination/pagination'
+import { contentTypeLabels, processingStatus } from '@/modules/content/shared/constants'
+import type { ContentItem } from '@/modules/content/shared/types'
+import { ContentStatusBadge } from '../content-status-badge/content-status-badge'
+import type { ContentCardListProps } from './types'
 
-const DEFAULT_SKELETON_ROWS = 6;
+const DEFAULT_SKELETON_ROWS = 6
 
 const SkeletonCard = () => (
-  <li
-    aria-hidden="true"
-    className="flex items-center gap-3 border-b border-border px-4 py-3"
-  >
+  <li aria-hidden="true" className="flex items-center gap-3 border-b border-border px-4 py-3">
     <div className="size-12 shrink-0 animate-pulse rounded-lg bg-neutral-100" />
     <div className="flex-1 space-y-2">
       <div className="h-3.5 w-3/4 animate-pulse rounded bg-neutral-100" />
@@ -20,14 +17,14 @@ const SkeletonCard = () => (
     </div>
     <div className="h-5 w-16 animate-pulse rounded-full bg-neutral-100" />
   </li>
-);
+)
 
 const EmptyState = ({
   hasFilters,
   onClearFilters,
 }: {
-  hasFilters: boolean;
-  onClearFilters: () => void;
+  hasFilters: boolean
+  onClearFilters: () => void
 }) => (
   <div className="flex flex-col items-center justify-center py-20 text-center">
     <p className="text-sm font-medium text-heading">
@@ -41,38 +38,38 @@ const EmptyState = ({
     {hasFilters && (
       <button
         onClick={onClearFilters}
-        className="mt-3 rounded text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="mt-3 rounded text-sm font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
       >
         Clear filters
       </button>
     )}
   </div>
-);
+)
 
 const ErrorState = ({ onRetry }: { onRetry: () => void }) => (
   <div role="alert" className="flex flex-col items-center justify-center py-20 text-center">
     <p className="text-sm font-medium text-error">Failed to load content</p>
     <button
       onClick={onRetry}
-      className="mt-3 rounded-md bg-primary px-4 py-1.5 text-xs font-medium text-white hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="mt-3 rounded-md bg-primary px-4 py-1.5 text-xs font-medium text-white hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
     >
       Try again
     </button>
   </div>
-);
+)
 
 const ContentCard = ({
   item,
   onPress,
 }: {
-  item: ContentItem;
-  onPress: (item: ContentItem) => void;
+  item: ContentItem
+  onPress: (item: ContentItem) => void
 }) => (
   <li>
     <button
       type="button"
       onClick={() => onPress(item)}
-      className="flex w-full items-center gap-3 border-b border-border px-4 py-3 text-left transition-colors hover:bg-sidebar-accent active:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+      className="flex w-full items-center gap-3 border-b border-border px-4 py-3 text-left transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none focus-visible:ring-inset active:bg-sidebar-accent"
       aria-label={`Open actions for ${item.title}`}
     >
       {item.thumbnailUrl ? (
@@ -108,7 +105,7 @@ const ContentCard = ({
       </div>
     </button>
   </li>
-);
+)
 
 export const ContentCardList = ({
   items,
@@ -125,7 +122,7 @@ export const ContentCardList = ({
   onPageChange,
   onPageSizeChange,
 }: ContentCardListProps) => {
-  const showPagination = !isLoading && !isError && items.length > 0;
+  const showPagination = !isLoading && !isError && items.length > 0
 
   return (
     <div className="flex flex-1 flex-col">
@@ -140,9 +137,7 @@ export const ContentCardList = ({
           ? Array.from({ length: skeletonRows }, (_, i) => <SkeletonCard key={i} />)
           : isError
             ? null
-            : items.map((item) => (
-                <ContentCard key={item.id} item={item} onPress={onCardPress} />
-              ))}
+            : items.map((item) => <ContentCard key={item.id} item={item} onPress={onCardPress} />)}
       </ul>
 
       {!isLoading && isError && <ErrorState onRetry={onRetry} />}
@@ -162,5 +157,5 @@ export const ContentCardList = ({
         </div>
       )}
     </div>
-  );
-};
+  )
+}

@@ -1,19 +1,25 @@
-import { Eye } from 'lucide-react';
-import { Button } from 'react-aria-components';
+import { Eye } from 'lucide-react'
+import { Button } from 'react-aria-components'
 
 import {
   SheetBody,
   SheetContent,
   SheetOverlay,
   SheetRoot,
-} from '@/design-system/components/sheet/sheet';
-import type { RowActionsSheetProps } from './types';
+} from '@/design-system/components/sheet/sheet'
+import type { RowActionsSheetProps } from './types'
 
 export const RowActionsSheet = ({ item, onViewDetails, onClose }: RowActionsSheetProps) => (
-  <SheetRoot isOpen onOpenChange={(open) => { if (!open) onClose(); }} isDismissable>
+  <SheetRoot
+    isOpen
+    onOpenChange={(open) => {
+      if (!open) onClose()
+    }}
+    isDismissable
+  >
     <SheetOverlay />
     <SheetContent side="bottom" aria-label={`Actions for ${item.title}`}>
-      <div className="flex items-center justify-between px-5 pb-3 pt-5">
+      <div className="flex items-center justify-between px-5 pt-5 pb-3">
         <span className="text-base font-semibold text-heading">Actions</span>
         <Button
           slot="close"
@@ -30,8 +36,8 @@ export const RowActionsSheet = ({ item, onViewDetails, onClose }: RowActionsShee
         <button
           type="button"
           onClick={() => {
-            onClose();
-            onViewDetails(item);
+            onClose()
+            onViewDetails(item)
           }}
           className="flex w-full items-center gap-3 px-5 py-3.5 text-sm text-body transition-colors hover:bg-sidebar-accent focus-visible:bg-sidebar-accent focus-visible:outline-none"
         >
@@ -41,4 +47,4 @@ export const RowActionsSheet = ({ item, onViewDetails, onClose }: RowActionsShee
       </SheetBody>
     </SheetContent>
   </SheetRoot>
-);
+)

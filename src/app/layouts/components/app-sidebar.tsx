@@ -1,5 +1,5 @@
-import { useParams, useLocation } from 'react-router';
-import { LayoutGrid } from 'lucide-react';
+import { useParams, useLocation } from 'react-router'
+import { LayoutGrid } from 'lucide-react'
 
 import {
   Sidebar,
@@ -11,18 +11,18 @@ import {
   SidebarMenuLink,
   SidebarRail,
   SidebarSeparator,
-} from '@/design-system/components/sidebar/sidebar';
-import { paths } from '@/app/routes/paths';
-import { DEFAULT_WORKSPACE_ID } from '@/app/routes/paths';
-import { APP_NAME } from '@/shared/constants';
-import { cn } from '@/shared/lib/cn';
-import { WorkspaceSwitcher } from './workspace-switcher';
+} from '@/design-system/components/sidebar/sidebar'
+import { paths } from '@/app/routes/paths'
+import { DEFAULT_WORKSPACE_ID } from '@/app/routes/paths'
+import { APP_NAME } from '@/shared/constants'
+import { cn } from '@/shared/lib/cn'
+import { WorkspaceSwitcher } from './workspace-switcher'
 
 interface NavItem {
-  title: string;
-  href: string;
-  icon: React.ElementType;
-  disabled?: boolean;
+  title: string
+  href: string
+  icon: React.ElementType
+  disabled?: boolean
 }
 
 const buildNavItems = (workspaceId: string): NavItem[] => [
@@ -31,13 +31,13 @@ const buildNavItems = (workspaceId: string): NavItem[] => [
     href: paths.content.list(workspaceId),
     icon: LayoutGrid,
   },
-];
+]
 
 export const AppSidebar = () => {
-  const { workspaceId = DEFAULT_WORKSPACE_ID } = useParams<{ workspaceId: string }>();
-  const { pathname } = useLocation();
+  const { workspaceId = DEFAULT_WORKSPACE_ID } = useParams<{ workspaceId: string }>()
+  const { pathname } = useLocation()
 
-  const navItems = buildNavItems(workspaceId);
+  const navItems = buildNavItems(workspaceId)
 
   return (
     <Sidebar collapsible="icon">
@@ -63,11 +63,11 @@ export const AppSidebar = () => {
         <SidebarGroup>
           <SidebarMenu>
             {navItems.map((item) => {
-              const Icon = item.icon;
+              const Icon = item.icon
               const isActive =
                 !item.disabled &&
                 item.href !== '#' &&
-                (pathname === item.href || pathname.startsWith(item.href));
+                (pathname === item.href || pathname.startsWith(item.href))
 
               return (
                 <SidebarMenuItem key={item.title}>
@@ -83,7 +83,7 @@ export const AppSidebar = () => {
                     <span>{item.title}</span>
                   </SidebarMenuLink>
                 </SidebarMenuItem>
-              );
+              )
             })}
           </SidebarMenu>
         </SidebarGroup>
@@ -91,5 +91,5 @@ export const AppSidebar = () => {
 
       <SidebarRail />
     </Sidebar>
-  );
-};
+  )
+}

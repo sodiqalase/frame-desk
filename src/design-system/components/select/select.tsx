@@ -1,4 +1,4 @@
-import * as React from 'react';
+import * as React from 'react'
 import {
   Button,
   Label,
@@ -8,43 +8,43 @@ import {
   Select,
   SelectValue,
   Text,
-} from 'react-aria-components';
+} from 'react-aria-components'
 import type {
   ButtonProps,
   ListBoxItemProps,
   PopoverProps,
   SelectProps,
-} from 'react-aria-components';
-import { ChevronDown } from 'lucide-react';
+} from 'react-aria-components'
+import { ChevronDown } from 'lucide-react'
 
-import { cn } from '@/shared/lib/cn';
+import { cn } from '@/shared/lib/cn'
 
 export const SelectRoot = <T extends object>({
   className,
   ...props
 }: SelectProps<T> & { className?: string }) => (
   <Select className={cn('flex flex-col gap-1.5', className)} {...props} />
-);
-SelectRoot.displayName = 'SelectRoot';
+)
+SelectRoot.displayName = 'SelectRoot'
 
 export const SelectLabel = ({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<typeof Label>) => (
   <Label className={cn('text-sm font-medium text-heading', className)} {...props} />
-);
-SelectLabel.displayName = 'SelectLabel';
+)
+SelectLabel.displayName = 'SelectLabel'
 
 interface SelectTriggerProps extends ButtonProps {
-  placeholder?: string;
-  className?: string;
+  placeholder?: string
+  className?: string
 }
 
 export const SelectTrigger = ({ placeholder, className, ...props }: SelectTriggerProps) => (
   <Button
     className={cn(
       'flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border-input bg-surface px-3',
-      'text-sm text-body outline-none transition-colors',
+      'text-sm text-body transition-colors outline-none',
       'hover:bg-surface-inset',
       'focus-visible:ring-2 focus-visible:ring-primary',
       'pressed:bg-surface-inset',
@@ -65,12 +65,12 @@ export const SelectTrigger = ({ placeholder, className, ...props }: SelectTrigge
     </SelectValue>
     <ChevronDown className="size-3.5 shrink-0 text-muted" aria-hidden="true" />
   </Button>
-);
-SelectTrigger.displayName = 'SelectTrigger';
+)
+SelectTrigger.displayName = 'SelectTrigger'
 
 interface SelectContentProps extends Omit<PopoverProps, 'children'> {
-  children: React.ReactNode;
-  className?: string;
+  children: React.ReactNode
+  className?: string
 }
 
 export const SelectContent = ({ children, className, ...props }: SelectContentProps) => (
@@ -84,17 +84,19 @@ export const SelectContent = ({ children, className, ...props }: SelectContentPr
     )}
     {...props}
   >
-    <ListBox className="max-h-60 overflow-y-auto p-1 outline-none">
-      {children}
-    </ListBox>
+    <ListBox className="max-h-60 overflow-y-auto p-1 outline-none">{children}</ListBox>
   </Popover>
-);
-SelectContent.displayName = 'SelectContent';
+)
+SelectContent.displayName = 'SelectContent'
 
-export const SelectItem = ({ className, children, ...props }: ListBoxItemProps & { className?: string }) => (
+export const SelectItem = ({
+  className,
+  children,
+  ...props
+}: ListBoxItemProps & { className?: string }) => (
   <ListBoxItem
     className={cn(
-      'flex cursor-pointer select-none items-center rounded-sm px-3 py-1.5 text-sm text-body outline-none',
+      'flex cursor-pointer items-center rounded-sm px-3 py-1.5 text-sm text-body outline-none select-none',
       'hover:bg-sidebar-accent focus:bg-sidebar-accent',
       'data-[selected]:font-medium data-[selected]:text-primary',
       'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
@@ -104,17 +106,13 @@ export const SelectItem = ({ className, children, ...props }: ListBoxItemProps &
   >
     {children}
   </ListBoxItem>
-);
-SelectItem.displayName = 'SelectItem';
+)
+SelectItem.displayName = 'SelectItem'
 
 export const SelectErrorMessage = ({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<typeof Text>) => (
-  <Text
-    slot="errorMessage"
-    className={cn('text-xs text-error', className)}
-    {...props}
-  />
-);
-SelectErrorMessage.displayName = 'SelectErrorMessage';
+  <Text slot="errorMessage" className={cn('text-xs text-error', className)} {...props} />
+)
+SelectErrorMessage.displayName = 'SelectErrorMessage'

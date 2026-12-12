@@ -1,9 +1,9 @@
-import { gql } from '@apollo/client';
-import { useMutation } from '@apollo/client/react';
+import { gql } from '@apollo/client'
+import { useMutation } from '@apollo/client/react'
 
-import type { MutationResult } from '@/modules/content/shared/types';
-import { UNKNOWN_ERROR_CODE, UNKNOWN_ERROR_MESSAGE } from '@/modules/content/shared/constants';
-import type { UpdateMetadataInput, UseUpdateMetadataApiResult } from './types';
+import type { MutationResult } from '@/modules/content/shared/types'
+import { UNKNOWN_ERROR_CODE, UNKNOWN_ERROR_MESSAGE } from '@/modules/content/shared/constants'
+import type { UpdateMetadataInput, UseUpdateMetadataApiResult } from './types'
 
 const UPDATE_CONTENT_METADATA = gql`
   mutation UpdateContentMetadata(
@@ -35,12 +35,12 @@ const UPDATE_CONTENT_METADATA = gql`
       }
     }
   }
-`;
+`
 
 export const useUpdateMetadataApi = (): UseUpdateMetadataApiResult => {
   const [updateMutation, { loading }] = useMutation<{
-    updateContentMetadata: MutationResult;
-  }>(UPDATE_CONTENT_METADATA);
+    updateContentMetadata: MutationResult
+  }>(UPDATE_CONTENT_METADATA)
 
   const update = async (
     workspaceId: string,
@@ -50,7 +50,7 @@ export const useUpdateMetadataApi = (): UseUpdateMetadataApiResult => {
     const result = await updateMutation({
       variables: { workspaceId, contentId, ...input },
       refetchQueries: ['GetWorkspaceContent', 'GetContentDetail'],
-    });
+    })
     return (
       result.data?.updateContentMetadata ?? {
         success: false,
@@ -58,8 +58,8 @@ export const useUpdateMetadataApi = (): UseUpdateMetadataApiResult => {
         errorCode: UNKNOWN_ERROR_CODE,
         errorMessage: UNKNOWN_ERROR_MESSAGE,
       }
-    );
-  };
+    )
+  }
 
-  return { update, isUpdating: loading };
-};
+  return { update, isUpdating: loading }
+}

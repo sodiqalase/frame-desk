@@ -8,7 +8,9 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      '@/typography': fileURLToPath(new URL('./src/design-system/components/typography', import.meta.url)),
+      '@/typography': fileURLToPath(
+        new URL('./src/design-system/components/typography', import.meta.url),
+      ),
     },
   },
 })

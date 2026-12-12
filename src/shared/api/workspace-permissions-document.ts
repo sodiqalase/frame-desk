@@ -1,14 +1,14 @@
-import { gql } from '@apollo/client';
-import type { TypedDocumentNode } from '@apollo/client';
+import { gql } from '@apollo/client'
+import type { TypedDocumentNode } from '@apollo/client'
 
-import type { Permissions } from '@/shared/types';
+import type { Permissions } from '@/shared/types'
 
 export interface GetWorkspacePermissionsVariables {
-  workspaceId: string;
+  workspaceId: string
 }
 
 export interface GetWorkspacePermissionsData {
-  workspacePermissions: Permissions;
+  workspacePermissions: Permissions
 }
 
 export const GET_WORKSPACE_PERMISSIONS: TypedDocumentNode<
@@ -22,4 +22,4 @@ export const GET_WORKSPACE_PERMISSIONS: TypedDocumentNode<
       permissions
     }
   }
-`;
+`

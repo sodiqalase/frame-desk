@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { useApolloClient } from '@apollo/client/react';
-import { Button, Dialog, DialogTrigger, Popover } from 'react-aria-components';
-import { FlaskConical, Zap, MousePointer } from 'lucide-react';
+import { useState } from 'react'
+import { useApolloClient } from '@apollo/client/react'
+import { Button, Dialog, DialogTrigger, Popover } from 'react-aria-components'
+import { FlaskConical, Zap, MousePointer } from 'lucide-react'
 
 import {
   scenarioFlag,
@@ -9,18 +9,18 @@ import {
   clearScenarioFlag,
   hasScenarioFlag,
   clearAllFlags,
-} from '@/shared/lib/graphql-mock-flags';
-import type { ScenarioFlag } from '@/shared/lib/graphql-mock-flags';
-import { cn } from '@/shared/lib/cn';
+} from '@/shared/lib/graphql-mock-flags'
+import type { ScenarioFlag } from '@/shared/lib/graphql-mock-flags'
+import { cn } from '@/shared/lib/cn'
 
-type TriggerKind = 'query' | 'action';
+type TriggerKind = 'query' | 'action'
 
 interface ScenarioDef {
-  flag: ScenarioFlag;
-  label: string;
-  description: string;
-  badge: string;
-  trigger: TriggerKind;
+  flag: ScenarioFlag
+  label: string
+  description: string
+  badge: string
+  trigger: TriggerKind
 }
 
 const scenarios: ScenarioDef[] = [
@@ -72,7 +72,7 @@ const scenarios: ScenarioDef[] = [
     badge: 'F',
     trigger: 'action',
   },
-];
+]
 
 const TriggerBadge = ({ kind }: { kind: TriggerKind }) =>
   kind === 'query' ? (
@@ -91,11 +91,11 @@ const TriggerBadge = ({ kind }: { kind: TriggerKind }) =>
       <MousePointer className="size-2.5" aria-hidden="true" />
       on action
     </span>
-  );
+  )
 
 interface ToggleProps extends ScenarioDef {
-  isActive: boolean;
-  onToggle: (flag: ScenarioFlag, next: boolean) => void;
+  isActive: boolean
+  onToggle: (flag: ScenarioFlag, next: boolean) => void
 }
 
 const ScenarioToggle = ({
@@ -115,7 +115,7 @@ const ScenarioToggle = ({
     className={cn(
       'flex w-full items-start gap-2 rounded-md px-1.5 py-1 text-left transition-colors',
       'hover:bg-surface-inset',
-      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+      'focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none',
     )}
   >
     <span
@@ -130,7 +130,12 @@ const ScenarioToggle = ({
 
     <div className="min-w-0 flex-1">
       <div className="flex items-center gap-1.5">
-        <p className={cn('text-xs font-semibold leading-tight', isActive ? 'text-primary' : 'text-heading')}>
+        <p
+          className={cn(
+            'text-xs leading-tight font-semibold',
+            isActive ? 'text-primary' : 'text-heading',
+          )}
+        >
           {label}
         </p>
         <TriggerBadge kind={trigger} />
@@ -138,56 +143,51 @@ const ScenarioToggle = ({
       <p className="mt-0.5 text-2xs leading-snug text-muted">{description}</p>
     </div>
   </button>
-);
+)
 
 export const ScenarioControls = () => {
-  const client = useApolloClient();
+  const client = useApolloClient()
 
   const [activeFlags, setActiveFlags] = useState<Set<ScenarioFlag>>(() => {
-    if (!import.meta.env.DEV) return new Set<ScenarioFlag>();
-    const initial = new Set<ScenarioFlag>();
+    const initial = new Set<ScenarioFlag>()
     for (const s of scenarios) {
-      if (hasScenarioFlag(s.flag)) initial.add(s.flag);
+      if (hasScenarioFlag(s.flag)) initial.add(s.flag)
     }
-    return initial;
-  });
-
-  if (!import.meta.env.DEV) return null;
+    return initial
+  })
 
   const handleToggle = (flag: ScenarioFlag, next: boolean) => {
     if (next) {
-      setScenarioFlag(flag);
-      setActiveFlags((prev) => new Set([...prev, flag]));
+      setScenarioFlag(flag)
+      setActiveFlags((prev) => new Set([...prev, flag]))
     } else {
-      clearScenarioFlag(flag);
+      clearScenarioFlag(flag)
       setActiveFlags((prev) => {
-        const copy = new Set(prev);
-        copy.delete(flag);
-        return copy;
-      });
+        const copy = new Set(prev)
+        copy.delete(flag)
+        return copy
+      })
     }
 
-    const def = scenarios.find((s) => s.flag === flag);
+    const def = scenarios.find((s) => s.flag === flag)
     if (def?.trigger === 'query') {
-      void client.clearStore().then(() => client.refetchQueries({ include: 'active' }));
+      void client.clearStore().then(() => client.refetchQueries({ include: 'active' }))
     }
-  };
+  }
 
   const handleClearAll = () => {
-    clearAllFlags();
-    setActiveFlags(new Set());
-    void client.clearStore().then(() => client.refetchQueries({ include: 'active' }));
-  };
+    clearAllFlags()
+    setActiveFlags(new Set())
+    void client.clearStore().then(() => client.refetchQueries({ include: 'active' }))
+  }
 
-  const activeCount = activeFlags.size;
+  const activeCount = activeFlags.size
 
   return (
     <DialogTrigger>
       <Button
         aria-label={
-          activeCount > 0
-            ? `Scenario controls — ${activeCount} active`
-            : 'Scenario controls'
+          activeCount > 0 ? `Scenario controls — ${activeCount} active` : 'Scenario controls'
         }
         className={cn(
           'relative flex size-8 items-center justify-center rounded-md outline-none',
@@ -200,7 +200,7 @@ export const ScenarioControls = () => {
         {activeCount > 0 && (
           <span
             aria-hidden="true"
-            className="absolute right-1 top-1 size-1.5 rounded-full bg-primary"
+            className="absolute top-1 right-1 size-1.5 rounded-full bg-primary"
           />
         )}
       </Button>
@@ -214,15 +214,10 @@ export const ScenarioControls = () => {
           'data-[exiting]:animate-out data-[exiting]:fade-out-0 data-[exiting]:zoom-out-95',
         )}
       >
-        <Dialog
-          aria-label="Scenario controls"
-          className="outline-none"
-        >
+        <Dialog aria-label="Scenario controls" className="outline-none">
           <div className="flex items-center gap-2 border-b border-border px-3 py-2.5">
             <FlaskConical className="size-4 shrink-0 text-primary" aria-hidden="true" />
-            <span className="flex-1 text-xs font-semibold text-heading">
-              Scenario Controls
-            </span>
+            <span className="flex-1 text-xs font-semibold text-heading">Scenario Controls</span>
             {activeCount > 0 && (
               <span className="rounded-full bg-primary px-1.5 py-0.5 text-2xs font-bold text-white">
                 {activeCount} active
@@ -230,7 +225,7 @@ export const ScenarioControls = () => {
             )}
           </div>
 
-          <div className="space-y-3 px-3 pb-3 pt-2.5">
+          <div className="space-y-3 px-3 pt-2.5 pb-3">
             {scenarios.map((s) => (
               <ScenarioToggle
                 key={s.flag}
@@ -243,7 +238,7 @@ export const ScenarioControls = () => {
             {activeCount > 0 && (
               <button
                 onClick={handleClearAll}
-                className="mt-1 w-full rounded-md border border-border py-1.5 text-xs font-medium text-muted hover:bg-surface-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="mt-1 w-full rounded-md border border-border py-1.5 text-xs font-medium text-muted hover:bg-surface-inset focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 Clear all flags
               </button>
@@ -252,5 +247,5 @@ export const ScenarioControls = () => {
         </Dialog>
       </Popover>
     </DialogTrigger>
-  );
-};
+  )
+}

@@ -1,8 +1,8 @@
-import { gql } from '@apollo/client';
-import { useQuery } from '@apollo/client/react';
+import { gql } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 
-import type { ContentItem } from '@/modules/content/shared/types';
-import type { UseContentDetailApiResult } from './types';
+import type { ContentItem } from '@/modules/content/shared/types'
+import type { UseContentDetailApiResult } from './types'
 
 const GET_CONTENT_DETAIL = gql`
   query GetContentDetail($workspaceId: ID!, $contentId: ID!) {
@@ -19,23 +19,29 @@ const GET_CONTENT_DETAIL = gql`
       lastUpdatedAt
     }
   }
-`;
+`
 
 export const useContentDetailApi = (
   workspaceId: string,
   contentId: string,
 ): UseContentDetailApiResult => {
-  const { data, previousData, loading, error, refetch: apolloRefetch } = useQuery<{
-    contentDetail: ContentItem | null;
+  const {
+    data,
+    previousData,
+    loading,
+    error,
+    refetch: apolloRefetch,
+  } = useQuery<{
+    contentDetail: ContentItem | null
   }>(GET_CONTENT_DETAIL, {
     variables: { workspaceId, contentId },
     fetchPolicy: 'cache-and-network',
     errorPolicy: 'all',
-  });
+  })
 
-  const item = data?.contentDetail ?? previousData?.contentDetail ?? null;
+  const item = data?.contentDetail ?? previousData?.contentDetail ?? null
 
-  const isNotFound = !loading && data !== undefined && data.contentDetail === null;
+  const isNotFound = !loading && data !== undefined && data.contentDetail === null
 
   return {
     item,
@@ -43,5 +49,5 @@ export const useContentDetailApi = (
     isNotFound,
     isError: Boolean(error) && !isNotFound,
     refetch: () => apolloRefetch(),
-  };
-};
+  }
+}

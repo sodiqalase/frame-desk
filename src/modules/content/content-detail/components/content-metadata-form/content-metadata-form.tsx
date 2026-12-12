@@ -1,8 +1,8 @@
-import { Controller } from 'react-hook-form';
-import { Label, TextField, Text } from 'react-aria-components';
-import { Loader2 } from 'lucide-react';
+import { Controller } from 'react-hook-form'
+import { Label, TextField, Text } from 'react-aria-components'
+import { Loader2 } from 'lucide-react'
 
-import { Input } from '@/design-system/components/input/input';
+import { Input } from '@/design-system/components/input/input'
 import {
   SelectRoot,
   SelectLabel,
@@ -10,35 +10,35 @@ import {
   SelectContent,
   SelectItem,
   SelectErrorMessage,
-} from '@/design-system/components/select/select';
-import { cn } from '@/shared/lib/cn';
+} from '@/design-system/components/select/select'
+import { cn } from '@/shared/lib/cn'
 import {
   contentType as contentTypeValues,
   contentTypeLabels,
   visibility as visibilityValues,
   visibilityLabels,
-} from '@/modules/content/shared/constants';
-import type { ContentType, Visibility } from '@/modules/content/shared/constants';
-import type { ContentMetadataFormProps } from './types';
-import { useContentMetadataForm } from './use-content-metadata-form';
+} from '@/modules/content/shared/constants'
+import type { ContentType, Visibility } from '@/modules/content/shared/constants'
+import type { ContentMetadataFormProps } from './types'
+import { useContentMetadataForm } from './use-content-metadata-form'
 
-const CONTENT_TITLE_MAX_LENGTH = 200;
+const CONTENT_TITLE_MAX_LENGTH = 200
 
 const contentTypeOptions: { value: ContentType; label: string }[] = [
-  { value: contentTypeValues.Video,   label: contentTypeLabels[contentTypeValues.Video] },
+  { value: contentTypeValues.Video, label: contentTypeLabels[contentTypeValues.Video] },
   { value: contentTypeValues.Article, label: contentTypeLabels[contentTypeValues.Article] },
   { value: contentTypeValues.Podcast, label: contentTypeLabels[contentTypeValues.Podcast] },
-  { value: contentTypeValues.Image,   label: contentTypeLabels[contentTypeValues.Image] },
-];
+  { value: contentTypeValues.Image, label: contentTypeLabels[contentTypeValues.Image] },
+]
 
 const visibilityOptions: { value: Visibility; label: string }[] = [
-  { value: visibilityValues.Public,   label: visibilityLabels[visibilityValues.Public] },
-  { value: visibilityValues.Private,  label: visibilityLabels[visibilityValues.Private] },
+  { value: visibilityValues.Public, label: visibilityLabels[visibilityValues.Public] },
+  { value: visibilityValues.Private, label: visibilityLabels[visibilityValues.Private] },
   { value: visibilityValues.Unlisted, label: visibilityLabels[visibilityValues.Unlisted] },
-];
+]
 
 export const ContentMetadataForm = (props: ContentMetadataFormProps) => {
-  const { control, isDirty, isUpdating, saveError, onFormSubmit } = useContentMetadataForm(props);
+  const { control, isDirty, isUpdating, saveError, onFormSubmit } = useContentMetadataForm(props)
 
   return (
     <form
@@ -53,7 +53,10 @@ export const ContentMetadataForm = (props: ContentMetadataFormProps) => {
         rules={{
           required: 'Title is required.',
           minLength: { value: 1, message: 'Title must not be empty.' },
-          maxLength: { value: CONTENT_TITLE_MAX_LENGTH, message: `Title must be ${CONTENT_TITLE_MAX_LENGTH} characters or fewer.` },
+          maxLength: {
+            value: CONTENT_TITLE_MAX_LENGTH,
+            message: `Title must be ${CONTENT_TITLE_MAX_LENGTH} characters or fewer.`,
+          },
         }}
         render={({ field: { onChange, onBlur, value, ref }, fieldState: { error } }) => (
           <TextField
@@ -138,7 +141,7 @@ export const ContentMetadataForm = (props: ContentMetadataFormProps) => {
           className={cn(
             'flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-white outline-none',
             'hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary',
-            'disabled:cursor-not-allowed disabled:opacity-50 transition-colors',
+            'transition-colors disabled:cursor-not-allowed disabled:opacity-50',
           )}
           aria-disabled={isUpdating || !isDirty}
         >
@@ -147,5 +150,5 @@ export const ContentMetadataForm = (props: ContentMetadataFormProps) => {
         </button>
       </div>
     </form>
-  );
-};
+  )
+}

@@ -1,26 +1,32 @@
-import { contentType, errorCode, processingStatus, publicationStatus, visibility } from './constants';
-import type { ContentItem, MutationResult } from './types';
-import { WORKSPACE_ALPHA_ID, WORKSPACE_BETA_ID } from '@/shared/constants';
-import type { Role } from '@/shared/constants';
-import type { Permissions, Workspace } from '@/shared/types';
-import { derivePermissions } from '@/shared/utils/derive-permissions';
+import {
+  contentType,
+  errorCode,
+  processingStatus,
+  publicationStatus,
+  visibility,
+} from './constants'
+import type { ContentItem, MutationResult } from './types'
+import { WORKSPACE_ALPHA_ID, WORKSPACE_BETA_ID } from '@/shared/constants'
+import type { Role } from '@/shared/constants'
+import type { Permissions, Workspace } from '@/shared/types'
+import { derivePermissions } from '@/shared/utils/derive-permissions'
 
 export const workspaceAlpha: Workspace = {
   id: WORKSPACE_ALPHA_ID,
   name: 'Alpha Media',
   slug: WORKSPACE_ALPHA_ID,
-};
+}
 
 export const workspaceBeta: Workspace = {
   id: WORKSPACE_BETA_ID,
   name: 'Beta Studios',
   slug: WORKSPACE_BETA_ID,
-};
+}
 
-export const workspaces: Workspace[] = [workspaceAlpha, workspaceBeta];
+export const workspaces: Workspace[] = [workspaceAlpha, workspaceBeta]
 
 export const buildPermissions = (workspaceId: string, userRole: Role): Permissions =>
-  derivePermissions(workspaceId, userRole);
+  derivePermissions(workspaceId, userRole)
 
 export const alphaItems: ContentItem[] = [
   {
@@ -263,7 +269,7 @@ export const alphaItems: ContentItem[] = [
     processingStatus: processingStatus.Ready,
     lastUpdatedAt: '2026-11-19T20:00:00Z',
   },
-];
+]
 
 export const betaItems: ContentItem[] = [
   {
@@ -506,7 +512,7 @@ export const betaItems: ContentItem[] = [
     processingStatus: processingStatus.Idle,
     lastUpdatedAt: '2026-11-19T15:00:00Z',
   },
-];
+]
 
 const VIDEO_URLS: readonly string[] = [
   'https://samplelib.com/lib/preview/mp4/sample-5s.mp4',
@@ -514,22 +520,27 @@ const VIDEO_URLS: readonly string[] = [
   'https://samplelib.com/lib/preview/mp4/sample-5s.mp4',
   'https://samplelib.com/lib/preview/mp4/sample-10s.mp4',
   'https://samplelib.com/lib/preview/mp4/sample-5s.mp4',
-];
+]
 
-let _videoIdx = 0;
+let _videoIdx = 0
 for (const item of [...alphaItems, ...betaItems]) {
-  item.thumbnailUrl = `https://picsum.photos/seed/${item.id}/400/225`;
+  item.thumbnailUrl = `https://picsum.photos/seed/${item.id}/400/225`
   if (item.contentType === contentType.Video) {
-    item.mediaUrl = VIDEO_URLS[_videoIdx % VIDEO_URLS.length] ?? null;
-    _videoIdx++;
+    item.mediaUrl = VIDEO_URLS[_videoIdx % VIDEO_URLS.length] ?? null
+    _videoIdx++
   } else {
-    item.mediaUrl = null;
+    item.mediaUrl = null
   }
 }
 
-const contentTypeValues:  ContentItem['contentType'][]       = ['VIDEO', 'ARTICLE', 'PODCAST', 'IMAGE'];
-const statusValues:       ContentItem['publicationStatus'][] = ['DRAFT', 'PUBLISHED', 'SCHEDULED', 'ARCHIVED'];
-const visibilityValues:   ContentItem['visibility'][]        = ['PUBLIC', 'PRIVATE', 'UNLISTED'];
+const contentTypeValues: ContentItem['contentType'][] = ['VIDEO', 'ARTICLE', 'PODCAST', 'IMAGE']
+const statusValues: ContentItem['publicationStatus'][] = [
+  'DRAFT',
+  'PUBLISHED',
+  'SCHEDULED',
+  'ARCHIVED',
+]
+const visibilityValues: ContentItem['visibility'][] = ['PUBLIC', 'PRIVATE', 'UNLISTED']
 
 const alphaGeneratedTitles = [
   'Short Film: Urban Perspectives',
@@ -542,7 +553,7 @@ const alphaGeneratedTitles = [
   'Documentary Clip: Ocean Deep',
   'Newsletter: Weekly Tech Digest',
   'Preview: Autumn Season Schedule',
-];
+]
 
 const betaGeneratedTitles = [
   'Match Preview: International Cup',
@@ -555,7 +566,7 @@ const betaGeneratedTitles = [
   'Podcast: Tactics Breakdown',
   'Infographic: Global Fan Stats',
   'Archive: Historic Victories',
-];
+]
 
 const makeItem = (
   workspaceId: string,
@@ -563,70 +574,64 @@ const makeItem = (
   index: number,
   title: string,
 ): ContentItem => {
-  const id              = `${prefix}-${index}`;
-  const ct              = contentTypeValues[index % contentTypeValues.length]!;
-  const isVideo         = ct === 'VIDEO';
+  const id = `${prefix}-${index}`
+  const ct = contentTypeValues[index % contentTypeValues.length]!
+  const isVideo = ct === 'VIDEO'
   return {
     id,
     workspaceId,
     title,
-    thumbnailUrl:      `https://picsum.photos/seed/${id}/400/225`,
-    mediaUrl:          isVideo
-                         ? (VIDEO_URLS[_videoIdx++ % VIDEO_URLS.length] ?? null)
-                         : null,
-    contentType:       ct,
+    thumbnailUrl: `https://picsum.photos/seed/${id}/400/225`,
+    mediaUrl: isVideo ? (VIDEO_URLS[_videoIdx++ % VIDEO_URLS.length] ?? null) : null,
+    contentType: ct,
     publicationStatus: statusValues[index % statusValues.length]!,
-    visibility:        visibilityValues[index % visibilityValues.length]!,
-    processingStatus:  processingStatus.Idle,
-    lastUpdatedAt:     new Date(Date.UTC(2026, 10, index)).toISOString(),
-  };
-};
+    visibility: visibilityValues[index % visibilityValues.length]!,
+    processingStatus: processingStatus.Idle,
+    lastUpdatedAt: new Date(Date.UTC(2026, 10, index)).toISOString(),
+  }
+}
 
 alphaItems.push(
-  ...alphaGeneratedTitles.map((title, i) =>
-    makeItem(WORKSPACE_ALPHA_ID, 'alpha', 21 + i, title),
-  ),
-);
+  ...alphaGeneratedTitles.map((title, i) => makeItem(WORKSPACE_ALPHA_ID, 'alpha', 21 + i, title)),
+)
 
 betaItems.push(
-  ...betaGeneratedTitles.map((title, i) =>
-    makeItem(WORKSPACE_BETA_ID, 'beta', 21 + i, title),
-  ),
-);
+  ...betaGeneratedTitles.map((title, i) => makeItem(WORKSPACE_BETA_ID, 'beta', 21 + i, title)),
+)
 
 export const workspaceItems: Readonly<Record<string, ContentItem[]>> = {
   [WORKSPACE_ALPHA_ID]: alphaItems,
   [WORKSPACE_BETA_ID]: betaItems,
-};
+}
 
 export const findItem = (workspaceId: string, contentId: string): ContentItem | null =>
-  workspaceItems[workspaceId]?.find((item) => item.id === contentId) ?? null;
+  workspaceItems[workspaceId]?.find((item) => item.id === contentId) ?? null
 
 export const buildSuccessResult = (item: ContentItem): MutationResult => ({
   success: true,
   content: item,
   errorCode: null,
   errorMessage: null,
-});
+})
 
 export const buildErrorResult = (code: string, message: string): MutationResult => ({
   success: false,
   content: null,
   errorCode: code,
   errorMessage: message,
-});
+})
 
 export const permissionDeniedResult: MutationResult = buildErrorResult(
   errorCode.PermissionDenied,
   'You do not have permission to perform this action.',
-);
+)
 
 export const contentNotReadyResult: MutationResult = buildErrorResult(
   errorCode.ContentNotReady,
   'Content is still being processed and cannot be published.',
-);
+)
 
 export const forbiddenResult: MutationResult = buildErrorResult(
   errorCode.Forbidden,
   'You are not authorised to perform this action.',
-);
+)

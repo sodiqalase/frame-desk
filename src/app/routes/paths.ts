@@ -1,4 +1,4 @@
-import { WORKSPACE_ALPHA_ID } from '@/shared/constants';
+import { WORKSPACE_ALPHA_ID } from '@/shared/constants'
 
 export const paths = {
   root: '/',
@@ -7,8 +7,8 @@ export const paths = {
     detail: (workspaceId: string, contentId: string) =>
       `/workspaces/${workspaceId}/content?contentId=${contentId}`,
   },
-} as const;
+} as const
 
-export const CONTENT_ID_PARAM = 'contentId';
+export const CONTENT_ID_PARAM = 'contentId'
 
-export const DEFAULT_WORKSPACE_ID = WORKSPACE_ALPHA_ID;
+export const DEFAULT_WORKSPACE_ID = WORKSPACE_ALPHA_ID

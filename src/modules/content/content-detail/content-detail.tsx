@@ -1,5 +1,5 @@
-import { FileText, Loader2 } from 'lucide-react';
-import { Button, Tooltip, TooltipTrigger } from 'react-aria-components';
+import { FileText, Loader2 } from 'lucide-react'
+import { Button, Tooltip, TooltipTrigger } from 'react-aria-components'
 
 import {
   SheetBody,
@@ -11,35 +11,50 @@ import {
   SheetOverlay,
   SheetRoot,
   SheetTitle,
-} from '@/design-system/components/sheet/sheet';
-import { Badge } from '@/design-system/components/badge/badge';
+} from '@/design-system/components/sheet/sheet'
+import { Badge } from '@/design-system/components/badge/badge'
 import {
   contentType,
   contentTypeLabels,
   publicationStatusLabels,
   publicationStatus,
   visibilityLabels,
-} from '@/modules/content/shared/constants';
-import type { ContentItem } from '@/modules/content/shared/types';
+} from '@/modules/content/shared/constants'
+import type { ContentItem } from '@/modules/content/shared/types'
 
-import { ContentMetadataForm } from './components/content-metadata-form/content-metadata-form';
-import { PermissionRevokedBanner } from './components/permission-revoked-banner/permission-revoked-banner';
-import { UncertainMutationBanner } from './components/uncertain-mutation-banner/uncertain-mutation-banner';
-import { ProcessingStatusBanner } from './components/processing-status-banner/processing-status-banner';
-import { useContentDetail } from './hooks/use-content-detail';
-import type { ContentDetailProps } from './types';
+import { ContentMetadataForm } from './components/content-metadata-form/content-metadata-form'
+import { PermissionRevokedBanner } from './components/permission-revoked-banner/permission-revoked-banner'
+import { UncertainMutationBanner } from './components/uncertain-mutation-banner/uncertain-mutation-banner'
+import { ProcessingStatusBanner } from './components/processing-status-banner/processing-status-banner'
+import { useContentDetail } from './hooks/use-content-detail'
+import type { ContentDetailProps } from './types'
 
 const statusBadgeConfig = (
   status: string,
 ): { label: string; variant: 'success' | 'neutral' | 'info' | 'warning' } => {
-  const map: Record<string, { label: string; variant: 'success' | 'neutral' | 'info' | 'warning' }> = {
-    [publicationStatus.Published]: { label: publicationStatusLabels[publicationStatus.Published], variant: 'success' },
-    [publicationStatus.Draft]:     { label: publicationStatusLabels[publicationStatus.Draft],     variant: 'neutral' },
-    [publicationStatus.Scheduled]: { label: publicationStatusLabels[publicationStatus.Scheduled], variant: 'info' },
-    [publicationStatus.Archived]:  { label: publicationStatusLabels[publicationStatus.Archived],  variant: 'warning' },
-  };
-  return map[status] ?? { label: status, variant: 'neutral' as const };
-};
+  const map: Record<
+    string,
+    { label: string; variant: 'success' | 'neutral' | 'info' | 'warning' }
+  > = {
+    [publicationStatus.Published]: {
+      label: publicationStatusLabels[publicationStatus.Published],
+      variant: 'success',
+    },
+    [publicationStatus.Draft]: {
+      label: publicationStatusLabels[publicationStatus.Draft],
+      variant: 'neutral',
+    },
+    [publicationStatus.Scheduled]: {
+      label: publicationStatusLabels[publicationStatus.Scheduled],
+      variant: 'info',
+    },
+    [publicationStatus.Archived]: {
+      label: publicationStatusLabels[publicationStatus.Archived],
+      variant: 'warning',
+    },
+  }
+  return map[status] ?? { label: status, variant: 'neutral' as const }
+}
 
 const formatDate = (iso: string) =>
   new Intl.DateTimeFormat('en-GB', {
@@ -48,14 +63,14 @@ const formatDate = (iso: string) =>
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
-  }).format(new Date(iso));
+  }).format(new Date(iso))
 
 const ReadOnlyField = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <div className="flex flex-col gap-1">
     <span className="text-xs font-medium text-muted">{label}</span>
     <span className="text-sm text-body">{children}</span>
   </div>
-);
+)
 
 const ReadOnlyFields = ({ item }: { item: ContentItem }) => (
   <div className="grid grid-cols-2 gap-4 rounded-lg border border-border p-4">
@@ -75,7 +90,7 @@ const ReadOnlyFields = ({ item }: { item: ContentItem }) => (
       <span className="font-mono text-xs">{item.id}</span>
     </ReadOnlyField>
   </div>
-);
+)
 
 const DetailSkeleton = () => (
   <div aria-busy="true" aria-label="Loading content detail…" className="space-y-4 p-6">
@@ -88,7 +103,7 @@ const DetailSkeleton = () => (
     </div>
     <span className="sr-only">Loading content detail…</span>
   </div>
-);
+)
 
 export const ContentDetail = (props: ContentDetailProps) => {
   const {
@@ -114,9 +129,9 @@ export const ContentDetail = (props: ContentDetailProps) => {
     handleUnpublish,
     handleRecheck,
     handleDismissPermissionBanner,
-  } = useContentDetail(props);
+  } = useContentDetail(props)
 
-  const { onClose, workspaceId } = props;
+  const { onClose, workspaceId } = props
 
   const renderMediaPreview = (mediaItem: ContentItem) => {
     if (mediaItem.contentType === contentType.Video && mediaItem.mediaUrl) {
@@ -129,7 +144,7 @@ export const ContentDetail = (props: ContentDetailProps) => {
           style={{ maxHeight: 200 }}
           aria-label={`Video preview for ${mediaItem.title}`}
         />
-      );
+      )
     }
     if (mediaItem.thumbnailUrl) {
       return (
@@ -140,7 +155,7 @@ export const ContentDetail = (props: ContentDetailProps) => {
           className="w-full rounded-md border border-border object-cover"
           style={{ maxHeight: 180 }}
         />
-      );
+      )
     }
     return (
       <div
@@ -149,25 +164,24 @@ export const ContentDetail = (props: ContentDetailProps) => {
       >
         <FileText className="size-8 text-subtle" aria-hidden="true" />
       </div>
-    );
-  };
+    )
+  }
 
   return (
-    <SheetRoot isOpen onOpenChange={(open) => { if (!open) onClose(); }} isDismissable>
+    <SheetRoot
+      isOpen
+      onOpenChange={(open) => {
+        if (!open) onClose()
+      }}
+      isDismissable
+    >
       <SheetOverlay />
-      <SheetContent
-        aria-label="Content detail"
-        className={isMobile ? 'max-w-full' : undefined}
-      >
+      <SheetContent aria-label="Content detail" className={isMobile ? 'max-w-full' : undefined}>
         <SheetHeader>
           <div className="flex flex-col gap-0.5">
-            <SheetTitle>
-              {isLoading ? 'Loading…' : (item?.title ?? 'Content Detail')}
-            </SheetTitle>
+            <SheetTitle>{isLoading ? 'Loading…' : (item?.title ?? 'Content Detail')}</SheetTitle>
             {item && (
-              <SheetDescription>
-                Last updated {formatDate(item.lastUpdatedAt)}
-              </SheetDescription>
+              <SheetDescription>Last updated {formatDate(item.lastUpdatedAt)}</SheetDescription>
             )}
           </div>
           <SheetCloseButton />
@@ -180,9 +194,7 @@ export const ContentDetail = (props: ContentDetailProps) => {
             <div role="alert" className="py-10 text-center">
               <FileText className="mx-auto mb-3 size-8 text-muted" aria-hidden="true" />
               <p className="text-sm font-medium text-heading">Content not found</p>
-              <p className="mt-1 text-xs text-muted">
-                This item may have been deleted or moved.
-              </p>
+              <p className="mt-1 text-xs text-muted">This item may have been deleted or moved.</p>
               <Button
                 onPress={onClose}
                 className="mt-4 rounded text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary"
@@ -224,7 +236,9 @@ export const ContentDetail = (props: ContentDetailProps) => {
 
               {isUncertain && (
                 <UncertainMutationBanner
-                  onRecheck={() => { void handleRecheck(); }}
+                  onRecheck={() => {
+                    void handleRecheck()
+                  }}
                   isRechecking={isRechecking}
                 />
               )}
@@ -258,7 +272,9 @@ export const ContentDetail = (props: ContentDetailProps) => {
           <SheetFooter>
             {isPublished && allowUnpublish && !permissionRevoked && (
               <Button
-                onPress={() => { void handleUnpublish(); }}
+                onPress={() => {
+                  void handleUnpublish()
+                }}
                 isDisabled={isUnpublishing}
                 aria-label="Unpublish content"
                 className="flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-secondary outline-none hover:bg-surface-inset focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50"
@@ -271,17 +287,19 @@ export const ContentDetail = (props: ContentDetailProps) => {
             {!isPublished && allowPublish && !permissionRevoked && (
               <TooltipTrigger isDisabled={!isBlocked} delay={300}>
                 <Button
-                  onPress={() => { if (!isBlocked) void handlePublish(); }}
+                  onPress={() => {
+                    if (!isBlocked) void handlePublish()
+                  }}
                   isDisabled={isPublishPending || isUncertain}
                   aria-disabled={isBlocked ? 'true' : undefined}
                   aria-label={
-                    isBlocked
-                      ? 'Cannot publish: content is still processing'
-                      : 'Publish content'
+                    isBlocked ? 'Cannot publish: content is still processing' : 'Publish content'
                   }
                   className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-white outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
                 >
-                  {isPublishPending && <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />}
+                  {isPublishPending && (
+                    <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                  )}
                   {isPublishPending ? 'Publishing…' : 'Publish'}
                 </Button>
                 <Tooltip
@@ -296,5 +314,5 @@ export const ContentDetail = (props: ContentDetailProps) => {
         )}
       </SheetContent>
     </SheetRoot>
-  );
-};
+  )
+}

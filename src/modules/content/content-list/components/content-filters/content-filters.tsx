@@ -1,12 +1,12 @@
-import { Search } from 'lucide-react';
+import { Search } from 'lucide-react'
 
-import { SearchInput } from '@/design-system/components/input/input';
+import { SearchInput } from '@/design-system/components/input/input'
 import {
   SelectRoot,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@/design-system/components/select/select';
+} from '@/design-system/components/select/select'
 import {
   contentType,
   contentTypeLabels,
@@ -14,30 +14,36 @@ import {
   publicationStatusLabels,
   visibility,
   visibilityLabels,
-} from '@/modules/content/shared/constants';
-import type { ContentFiltersProps, FilterSelectProps } from './types';
-import type { ContentListFilters } from '../../types';
-import { SELECT_ALL_KEY } from '../../constants';
+} from '@/modules/content/shared/constants'
+import type { ContentFiltersProps, FilterSelectProps } from './types'
+import type { ContentListFilters } from '../../types'
+import { SELECT_ALL_KEY } from '../../constants'
 
 const contentTypeOptions = [
-  { value: contentType.Video,   label: contentTypeLabels[contentType.Video] },
+  { value: contentType.Video, label: contentTypeLabels[contentType.Video] },
   { value: contentType.Article, label: contentTypeLabels[contentType.Article] },
   { value: contentType.Podcast, label: contentTypeLabels[contentType.Podcast] },
-  { value: contentType.Image,   label: contentTypeLabels[contentType.Image] },
-];
+  { value: contentType.Image, label: contentTypeLabels[contentType.Image] },
+]
 
 const statusOptions = [
-  { value: publicationStatus.Published, label: publicationStatusLabels[publicationStatus.Published] },
-  { value: publicationStatus.Draft,     label: publicationStatusLabels[publicationStatus.Draft] },
-  { value: publicationStatus.Scheduled, label: publicationStatusLabels[publicationStatus.Scheduled] },
-  { value: publicationStatus.Archived,  label: publicationStatusLabels[publicationStatus.Archived] },
-];
+  {
+    value: publicationStatus.Published,
+    label: publicationStatusLabels[publicationStatus.Published],
+  },
+  { value: publicationStatus.Draft, label: publicationStatusLabels[publicationStatus.Draft] },
+  {
+    value: publicationStatus.Scheduled,
+    label: publicationStatusLabels[publicationStatus.Scheduled],
+  },
+  { value: publicationStatus.Archived, label: publicationStatusLabels[publicationStatus.Archived] },
+]
 
 const visibilityOptions = [
-  { value: visibility.Public,   label: visibilityLabels[visibility.Public] },
-  { value: visibility.Private,  label: visibilityLabels[visibility.Private] },
+  { value: visibility.Public, label: visibilityLabels[visibility.Public] },
+  { value: visibility.Private, label: visibilityLabels[visibility.Private] },
   { value: visibility.Unlisted, label: visibilityLabels[visibility.Unlisted] },
-];
+]
 
 const FilterSelect = <T extends string>({
   label,
@@ -46,13 +52,13 @@ const FilterSelect = <T extends string>({
   options,
   onChange,
 }: FilterSelectProps<T>) => {
-  const allText = allLabel ?? `All ${label}s`;
+  const allText = allLabel ?? `All ${label}s`
   return (
     <SelectRoot
       aria-label={label}
       selectedKey={value || SELECT_ALL_KEY}
       onSelectionChange={(key) => {
-        onChange(key === SELECT_ALL_KEY ? '' : (key as T));
+        onChange(key === SELECT_ALL_KEY ? '' : (key as T))
       }}
     >
       <SelectTrigger placeholder={label} className="h-9 w-36" />
@@ -67,8 +73,8 @@ const FilterSelect = <T extends string>({
         ))}
       </SelectContent>
     </SelectRoot>
-  );
-};
+  )
+}
 
 export const ContentFilters = ({
   filters,
@@ -78,8 +84,7 @@ export const ContentFilters = ({
   localSearch,
   handleSearchChange,
 }: ContentFiltersProps) => {
-  const update = (patch: Partial<ContentListFilters>) =>
-    onFiltersChange({ ...filters, ...patch });
+  const update = (patch: Partial<ContentListFilters>) => onFiltersChange({ ...filters, ...patch })
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -119,7 +124,7 @@ export const ContentFilters = ({
         {hasActiveFilters && (
           <button
             onClick={onClearFilters}
-            className="ml-auto text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded"
+            className="ml-auto text-sm font-medium text-primary hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             aria-label="Clear all filters"
           >
             Clear filters
@@ -127,5 +132,5 @@ export const ContentFilters = ({
         )}
       </div>
     </div>
-  );
-};
+  )
+}

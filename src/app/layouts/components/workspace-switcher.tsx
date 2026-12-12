@@ -1,9 +1,9 @@
-import { Button, Menu, MenuItem, MenuTrigger, Popover } from 'react-aria-components';
-import { ChevronsUpDown, Check, Loader2 } from 'lucide-react';
+import { Button, Menu, MenuItem, MenuTrigger, Popover } from 'react-aria-components'
+import { ChevronsUpDown, Check, Loader2 } from 'lucide-react'
 
-import { useWorkspacesApi } from '@/shared/api/use-workspaces-api';
-import { useWorkspace } from '@/shared/context/workspace-context';
-import { cn } from '@/shared/lib/cn';
+import { useWorkspacesApi } from '@/shared/api/use-workspaces-api'
+import { useWorkspace } from '@/shared/context/workspace-context'
+import { cn } from '@/shared/lib/cn'
 
 const workspaceInitials = (name: string): string =>
   name
@@ -11,32 +11,28 @@ const workspaceInitials = (name: string): string =>
     .slice(0, 2)
     .map((w) => w[0])
     .join('')
-    .toUpperCase();
+    .toUpperCase()
 
 export const WorkspaceSwitcher = () => {
-  const { workspaceId, switchWorkspace, isSwitching } = useWorkspace();
-  const { workspaces } = useWorkspacesApi();
+  const { workspaceId, switchWorkspace, isSwitching } = useWorkspace()
+  const { workspaces } = useWorkspacesApi()
 
-  const current = workspaces.find((w) => w.id === workspaceId) ?? workspaces[0];
+  const current = workspaces.find((w) => w.id === workspaceId) ?? workspaces[0]
 
-  if (!current) return null;
+  if (!current) return null
 
   return (
     <MenuTrigger>
       <Button
-        aria-label={
-          isSwitching
-            ? 'Switching workspace…'
-            : `Switch workspace — ${current.name}`
-        }
+        aria-label={isSwitching ? 'Switching workspace…' : `Switch workspace — ${current.name}`}
         aria-haspopup="menu"
         isDisabled={isSwitching}
         className={cn(
           'flex w-full items-center gap-2 rounded-md border border-sidebar-border p-2',
-          'text-sidebar-foreground outline-none ring-sidebar-ring',
+          'text-sidebar-foreground ring-sidebar-ring outline-none',
           'hover:bg-sidebar-accent focus-visible:ring-2',
           'disabled:cursor-not-allowed disabled:opacity-60',
-          'group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-0 group-data-[collapsible=icon]:justify-center',
+          'group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:!p-0',
         )}
       >
         <div
@@ -46,10 +42,8 @@ export const WorkspaceSwitcher = () => {
           {workspaceInitials(current.name)}
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden items-start">
-          <span className="truncate text-xs font-semibold leading-tight">
-            {current.name}
-          </span>
+        <div className="flex min-w-0 flex-1 flex-col items-start group-data-[collapsible=icon]:hidden">
+          <span className="truncate text-xs leading-tight font-semibold">{current.name}</span>
           <span className="truncate text-2xs leading-tight text-sidebar-muted">
             {isSwitching ? 'Switching…' : current.slug}
           </span>
@@ -81,11 +75,11 @@ export const WorkspaceSwitcher = () => {
           aria-label="Switch workspace"
           className="flex flex-col gap-0.5 p-1.5 outline-none"
           onAction={(key) => {
-            switchWorkspace(key.toString());
+            switchWorkspace(key.toString())
           }}
         >
           {workspaces.map((ws) => {
-            const isActive = ws.id === current.id;
+            const isActive = ws.id === current.id
             return (
               <MenuItem
                 key={ws.id}
@@ -109,10 +103,10 @@ export const WorkspaceSwitcher = () => {
                   <Check className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
                 )}
               </MenuItem>
-            );
+            )
           })}
         </Menu>
       </Popover>
     </MenuTrigger>
-  );
-};
+  )
+}

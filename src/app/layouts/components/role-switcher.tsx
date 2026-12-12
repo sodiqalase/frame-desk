@@ -1,13 +1,13 @@
-import { Button, Menu, MenuItem, MenuTrigger, Popover } from 'react-aria-components';
-import { ChevronDown } from 'lucide-react';
+import { Button, Menu, MenuItem, MenuTrigger, Popover } from 'react-aria-components'
+import { ChevronDown } from 'lucide-react'
 
-import { useWorkspace } from '@/shared/context/workspace-context';
-import { role, roleLabels } from '@/shared/constants';
-import type { Role } from '@/shared/constants';
-import { cn } from '@/shared/lib/cn';
+import { useWorkspace } from '@/shared/context/workspace-context'
+import { role, roleLabels } from '@/shared/constants'
+import type { Role } from '@/shared/constants'
+import { cn } from '@/shared/lib/cn'
 
 export const RoleSwitcher = () => {
-  const { role: currentRole, switchRole, isSwitching } = useWorkspace();
+  const { role: currentRole, switchRole, isSwitching } = useWorkspace()
 
   return (
     <MenuTrigger>
@@ -16,7 +16,7 @@ export const RoleSwitcher = () => {
         isDisabled={isSwitching}
         className={cn(
           'flex items-center gap-1.5 rounded-sm border border-border px-3 py-1 text-xs font-medium',
-          'text-secondary outline-none ring-primary hover:bg-surface-inset focus-visible:ring-2',
+          'text-secondary ring-primary outline-none hover:bg-surface-inset focus-visible:ring-2',
           'disabled:pointer-events-none disabled:opacity-50',
         )}
       >
@@ -37,7 +37,9 @@ export const RoleSwitcher = () => {
         <Menu
           aria-label="Switch role"
           className="p-1.5 outline-none"
-          onAction={(key) => { void switchRole(key as Role); }}
+          onAction={(key) => {
+            void switchRole(key as Role)
+          }}
         >
           {(Object.values(role) as Role[]).map((r) => (
             <MenuItem
@@ -56,5 +58,5 @@ export const RoleSwitcher = () => {
         </Menu>
       </Popover>
     </MenuTrigger>
-  );
-};
+  )
+}

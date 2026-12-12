@@ -1,4 +1,4 @@
-import { AlertCircle, Loader2, RefreshCw } from 'lucide-react';
+import { AlertCircle, Loader2, RefreshCw } from 'lucide-react'
 
 const WorkspaceLoadingState = () => (
   <div
@@ -6,23 +6,17 @@ const WorkspaceLoadingState = () => (
     aria-label="Loading workspace…"
     className="flex flex-col items-center justify-center gap-3 py-24 text-center"
   >
-    <Loader2
-      className="size-6 animate-spin text-primary"
-      aria-hidden="true"
-    />
+    <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
     <p className="text-sm text-muted">Loading workspace...</p>
   </div>
-);
+)
 
 interface WorkspaceErrorStateProps {
-  onRetry: () => void;
+  onRetry: () => void
 }
 
 const WorkspaceErrorState = ({ onRetry }: WorkspaceErrorStateProps) => (
-  <div
-    role="alert"
-    className="flex flex-col items-center justify-center gap-4 py-24 text-center"
-  >
+  <div role="alert" className="flex flex-col items-center justify-center gap-4 py-24 text-center">
     <AlertCircle className="size-7 text-error" aria-hidden="true" />
     <div>
       <p className="text-sm font-medium text-heading">Failed to load workspace</p>
@@ -32,22 +26,31 @@ const WorkspaceErrorState = ({ onRetry }: WorkspaceErrorStateProps) => (
     </div>
     <button
       onClick={onRetry}
-      className="flex items-center gap-1.5 rounded-md border border-border px-4 py-1.5 text-xs font-medium text-secondary hover:bg-surface-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="flex items-center gap-1.5 rounded-md border border-border px-4 py-1.5 text-xs font-medium text-secondary hover:bg-surface-inset focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
     >
       <RefreshCw className="size-3.5" aria-hidden="true" />
       Retry
     </button>
   </div>
-);
+)
 
 interface WorkspaceLoaderProps {
-  state: 'loading' | 'error';
-  onRetry?: () => void;
+  state: 'loading' | 'error'
+  onRetry?: () => void
 }
 
 export const WorkspaceLoader = ({ state, onRetry }: WorkspaceLoaderProps) => {
   if (state === 'error') {
-    return <WorkspaceErrorState onRetry={onRetry ?? (() => { window.location.reload(); })} />;
+    return (
+      <WorkspaceErrorState
+        onRetry={
+          onRetry ??
+          (() => {
+            window.location.reload()
+          })
+        }
+      />
+    )
   }
-  return <WorkspaceLoadingState />;
-};
+  return <WorkspaceLoadingState />
+}

@@ -1,5 +1,5 @@
-import type { PublicationStatus } from '@/modules/content/shared/constants';
+import type { PublicationStatus } from '@/modules/content/shared/constants'
 
 export interface ContentStatusBadgeProps {
-  status: PublicationStatus;
+  status: PublicationStatus
 }

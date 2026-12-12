@@ -1,15 +1,15 @@
-import { gql } from '@apollo/client';
-import type { TypedDocumentNode } from '@apollo/client';
-import { useQuery } from '@apollo/client/react';
+import { gql } from '@apollo/client'
+import type { TypedDocumentNode } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 
-import { operationName } from '@/shared/lib/graphql-mock-flags';
-import { CONTENT_PAGE_SIZE } from '@/modules/content/shared/constants';
-import type { ContentListFilters } from '../types';
+import { operationName } from '@/shared/lib/graphql-mock-flags'
+import { CONTENT_PAGE_SIZE } from '@/modules/content/shared/constants'
+import type { ContentListFilters } from '../types'
 import type {
   GetWorkspaceContentVariables,
   GetWorkspaceContentData,
   UseContentListApiResult,
-} from './types';
+} from './types'
 
 const GET_WORKSPACE_CONTENT: TypedDocumentNode<
   GetWorkspaceContentData,
@@ -50,11 +50,10 @@ const GET_WORKSPACE_CONTENT: TypedDocumentNode<
       endCursor
     }
   }
-`;
+`
 
-const _assertOperationName: typeof operationName.GetWorkspaceContent =
-  'GetWorkspaceContent';
-void _assertOperationName;
+const _assertOperationName: typeof operationName.GetWorkspaceContent = 'GetWorkspaceContent'
+void _assertOperationName
 
 export const useContentListApi = (
   workspaceId: string,
@@ -79,14 +78,16 @@ export const useContentListApi = (
       pageSize,
     },
     fetchPolicy: 'cache-and-network',
-  });
+  })
 
-  const isCurrentWorkspace = queryVariables?.workspaceId === workspaceId;
+  const isCurrentWorkspace = queryVariables?.workspaceId === workspaceId
 
   return {
     connection: isCurrentWorkspace ? (data?.workspaceContent ?? null) : null,
     isLoading: loading,
     isError: Boolean(error),
-    refetch: () => { void apolloRefetch(); },
-  };
-};
+    refetch: () => {
+      void apolloRefetch()
+    },
+  }
+}

@@ -1,7 +1,7 @@
 export interface BreadcrumbItem {
-  label: string;
+  label: string
 }
 
 export interface BreadcrumbProps {
-  items: BreadcrumbItem[];
+  items: BreadcrumbItem[]
 }

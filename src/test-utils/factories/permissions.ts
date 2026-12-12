@@ -1,5 +1,5 @@
-import { permission, role, WORKSPACE_ALPHA_ID } from '@/shared/constants';
-import type { Permissions } from '@/shared/types';
+import { permission, role, WORKSPACE_ALPHA_ID } from '@/shared/constants'
+import type { Permissions } from '@/shared/types'
 
 const permissionsPrototype: Permissions = {
   workspaceId: WORKSPACE_ALPHA_ID,
@@ -10,9 +10,9 @@ const permissionsPrototype: Permissions = {
     permission.Publish,
     permission.Unpublish,
   ],
-};
+}
 
 export const createPermissions = (overrides: Partial<Permissions> = {}): Permissions => ({
   ...permissionsPrototype,
   ...overrides,
-});
+})

@@ -1,15 +1,15 @@
-import type { ReactNode } from 'react';
-import { ApolloProvider as BaseApolloProvider } from '@apollo/client/react';
+import type { ReactNode } from 'react'
+import { ApolloProvider as BaseApolloProvider } from '@apollo/client/react'
 
-import { mockLink } from '@/modules/content/shared/graphql-mocks';
-import { createApolloClient } from '@/shared/lib/apollo-client';
+import { mockLink } from '@/modules/content/shared/graphql-mocks'
+import { createApolloClient } from '@/shared/lib/apollo-client'
 
-const apolloClient = createApolloClient(mockLink);
+const apolloClient = createApolloClient(mockLink)
 
 interface ApolloProviderProps {
-  children: ReactNode;
+  children: ReactNode
 }
 
 export const ApolloProvider = ({ children }: ApolloProviderProps) => (
   <BaseApolloProvider client={apolloClient}>{children}</BaseApolloProvider>
-);
+)

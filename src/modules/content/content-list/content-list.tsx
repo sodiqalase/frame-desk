@@ -1,16 +1,16 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react'
 
 const ContentDetail = lazy(() =>
   import('@/modules/content/content-detail/content-detail').then((m) => ({
     default: m.ContentDetail,
   })),
-);
+)
 
-import { ContentCardList } from './components/content-card-list/content-card-list';
-import { ContentFilters } from './components/content-filters/content-filters';
-import { ContentTable } from './components/content-table/content-table';
-import { RowActionsSheet } from './components/row-actions-sheet/row-actions-sheet';
-import { useContentList } from './hooks/use-content-list';
+import { ContentCardList } from './components/content-card-list/content-card-list'
+import { ContentFilters } from './components/content-filters/content-filters'
+import { ContentTable } from './components/content-table/content-table'
+import { RowActionsSheet } from './components/row-actions-sheet/row-actions-sheet'
+import { useContentList } from './hooks/use-content-list'
 
 export const ContentList = () => {
   const {
@@ -39,12 +39,11 @@ export const ContentList = () => {
     handleCloseDetail,
     handleDismissActionSheet,
     downgradeToViewer,
-  } = useContentList();
+  } = useContentList()
 
   return (
     <div className="flex w-full min-w-0">
       <div className="flex min-w-0 flex-1 flex-col">
-
         <div className="flex items-center justify-between border-b border-border bg-surface px-4 py-4 sm:px-6">
           <div>
             <h1 className="text-base font-semibold text-heading">Content</h1>
@@ -110,8 +109,8 @@ export const ContentList = () => {
         <RowActionsSheet
           item={actionSheetItem}
           onViewDetails={(item) => {
-            handleDismissActionSheet();
-            handleOpenDetail(item);
+            handleDismissActionSheet()
+            handleOpenDetail(item)
           }}
           onClose={handleDismissActionSheet}
         />
@@ -129,5 +128,5 @@ export const ContentList = () => {
         </Suspense>
       )}
     </div>
-  );
-};
+  )
+}

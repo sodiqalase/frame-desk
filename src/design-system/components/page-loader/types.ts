@@ -1,3 +1,3 @@
 export type PageLoaderProps = {
-  className?: string;
-};
+  className?: string
+}

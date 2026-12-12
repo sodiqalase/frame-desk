@@ -1,4 +1,4 @@
-import { cva } from 'class-variance-authority';
+import { cva } from 'class-variance-authority'
 
 const colorVariant = {
   heading: 'text-heading',
@@ -7,7 +7,7 @@ const colorVariant = {
   muted: 'text-muted',
   subtle: 'text-subtle',
   link: 'text-link',
-} as const;
+} as const
 
 const sizeVariant = {
   '2xl': 'text-2xl',
@@ -15,7 +15,7 @@ const sizeVariant = {
   sm: 'text-sm',
   xs: 'text-xs',
   '2xs': 'text-2xs',
-} as const;
+} as const
 
 export const headingVariants = cva('font-mono', {
   variants: {
@@ -34,26 +34,26 @@ export const headingVariants = cva('font-mono', {
     level: 'h2',
     color: 'heading',
   },
-});
+})
 
 export const bodyVariants = cva('text-sm tracking-body', {
   variants: { color: colorVariant },
   defaultVariants: { color: 'body' },
-});
+})
 
 export const bodySmallVariants = cva('text-xs tracking-body-small', {
   variants: { color: colorVariant },
   defaultVariants: { color: 'secondary' },
-});
+})
 
 export const spanVariants = cva('', {
   variants: {
     size: sizeVariant,
     color: colorVariant,
   },
-});
+})
 
 export const smallVariants = cva('text-2xs tracking-body-small', {
   variants: { color: colorVariant },
   defaultVariants: { color: 'muted' },
-});
+})

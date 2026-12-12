@@ -1,4 +1,4 @@
 export interface UncertainMutationBannerProps {
-  onRecheck: () => void;
-  isRechecking?: boolean;
+  onRecheck: () => void
+  isRechecking?: boolean
 }

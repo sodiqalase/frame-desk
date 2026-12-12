@@ -1,18 +1,18 @@
-import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
+import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
 
 export const AppErrorBoundary = () => {
-  const error = useRouteError();
+  const error = useRouteError()
 
   const title = isRouteErrorResponse(error)
     ? `${error.status} — ${error.statusText}`
-    : 'Something went wrong';
+    : 'Something went wrong'
 
   const description =
     isRouteErrorResponse(error) && error.status === 404
       ? 'The page you requested could not be found.'
       : error instanceof Error
         ? error.message
-        : 'An unexpected error occurred. Please try again.';
+        : 'An unexpected error occurred. Please try again.'
 
   return (
     <main
@@ -31,5 +31,5 @@ export const AppErrorBoundary = () => {
         Go back home
       </Link>
     </main>
-  );
-};
+  )
+}

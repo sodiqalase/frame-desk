@@ -1,5 +1,5 @@
-import type { Role } from '@/shared/constants';
-import { role } from '@/shared/constants';
+import type { Role } from '@/shared/constants'
+import { role } from '@/shared/constants'
 
 export const scenarioFlag = {
   WorkspaceAlphaDelay: 'workspace-alpha-delay',
@@ -10,40 +10,40 @@ export const scenarioFlag = {
   PermissionRevoked: 'permission-revoked',
   ActionForbidden: 'action-forbidden',
   SwitchWorkspaceFail: 'switch-workspace-fail',
-} as const;
+} as const
 
-export type ScenarioFlag = (typeof scenarioFlag)[keyof typeof scenarioFlag];
+export type ScenarioFlag = (typeof scenarioFlag)[keyof typeof scenarioFlag]
 
-const activeFlags = new Set<ScenarioFlag>();
+const activeFlags = new Set<ScenarioFlag>()
 
 export const setScenarioFlag = (flag: ScenarioFlag): void => {
-  activeFlags.add(flag);
-};
+  activeFlags.add(flag)
+}
 
 export const clearScenarioFlag = (flag: ScenarioFlag): void => {
-  activeFlags.delete(flag);
-};
+  activeFlags.delete(flag)
+}
 
-export const hasScenarioFlag = (flag: ScenarioFlag): boolean => activeFlags.has(flag);
+export const hasScenarioFlag = (flag: ScenarioFlag): boolean => activeFlags.has(flag)
 
-const clearAllCallbacks: (() => void)[] = [];
+const clearAllCallbacks: (() => void)[] = []
 
 export const registerClearAllCallback = (cb: () => void): void => {
-  clearAllCallbacks.push(cb);
-};
+  clearAllCallbacks.push(cb)
+}
 
 export const clearAllFlags = (): void => {
-  activeFlags.clear();
-  for (const cb of clearAllCallbacks) cb();
-};
+  activeFlags.clear()
+  for (const cb of clearAllCallbacks) cb()
+}
 
-let mockRole: Role = role.Owner;
+let mockRole: Role = role.Owner
 
 export const setMockRole = (newRole: Role): void => {
-  mockRole = newRole;
-};
+  mockRole = newRole
+}
 
-export const getMockRole = (): Role => mockRole;
+export const getMockRole = (): Role => mockRole
 
 export const operationName = {
   GetWorkspaces: 'GetWorkspaces',
@@ -53,4 +53,4 @@ export const operationName = {
   UpdateContentMetadata: 'UpdateContentMetadata',
   PublishContent: 'PublishContent',
   UnpublishContent: 'UnpublishContent',
-} as const;
+} as const

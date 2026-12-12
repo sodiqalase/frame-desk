@@ -7,10 +7,12 @@
 
 @theme {
   /* ── Font families ─────────────────────────────────────── */
-  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
-    Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono:
+    'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
 
   /* ── Font sizes ────────────────────────────────────────── */
   /* v4 defaults already align: xs=12px, sm=14px, base=16px, 2xl=24px.
@@ -107,7 +109,7 @@
   --shadow-xs: 0 1px 2px rgb(8 15 33 / 0.06);
   --shadow-sm: 0 2px 4px rgb(8 15 33 / 0.08), 0 1px 2px rgb(8 15 33 / 0.04);
   --shadow-md: 0 4px 12px rgb(8 15 33 / 0.08), 0 2px 4px rgb(8 15 33 / 0.04);
-  --shadow-lg: 0 8px 24px rgb(8 15 33 / 0.10), 0 2px 8px rgb(8 15 33 / 0.06);
+  --shadow-lg: 0 8px 24px rgb(8 15 33 / 0.1), 0 2px 8px rgb(8 15 33 / 0.06);
 
   /* ── Animations ────────────────────────────────────────── */
   --animate-side-panel-open: side-panel-open 0.3s ease;
@@ -128,15 +130,15 @@
   --color-muted-foreground: var(--color-muted);
 
   /* ── Sidebar — light sidebar (aliases to existing design tokens) ── */
-  --color-sidebar: var(--color-surface-sidebar);            /* #fdfdfd */
-  --color-sidebar-foreground: var(--color-body);            /* #2c3444 */
-  --color-sidebar-primary: var(--color-primary);            /* #246df0 */
+  --color-sidebar: var(--color-surface-sidebar); /* #fdfdfd */
+  --color-sidebar-foreground: var(--color-body); /* #2c3444 */
+  --color-sidebar-primary: var(--color-primary); /* #246df0 */
   --color-sidebar-primary-foreground: #ffffff;
-  --color-sidebar-accent: var(--color-nav-active-bg);       /* #f6f8fe */
+  --color-sidebar-accent: var(--color-nav-active-bg); /* #f6f8fe */
   --color-sidebar-accent-foreground: var(--color-nav-active-text); /* #295fcc */
-  --color-sidebar-border: var(--color-border);              /* #e6e7eb */
-  --color-sidebar-ring: var(--color-primary);               /* #246df0 */
-  --color-sidebar-muted: var(--color-muted);                /* #768498 */
+  --color-sidebar-border: var(--color-border); /* #e6e7eb */
+  --color-sidebar-ring: var(--color-primary); /* #246df0 */
+  --color-sidebar-muted: var(--color-muted); /* #768498 */
 }
 
 /* ── Keyframes ───────────────────────────────────────────── */

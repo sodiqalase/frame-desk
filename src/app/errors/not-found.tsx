@@ -1,15 +1,15 @@
-import { useEffect, useRef } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useRef } from 'react'
+import { Link } from 'react-router'
 
-import { APP_NAME } from '@/shared/constants';
+import { APP_NAME } from '@/shared/constants'
 
 export const NotFound = () => {
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
-    document.title = `Page not found — ${APP_NAME}`;
-    headingRef.current?.focus();
-  }, []);
+    document.title = `Page not found — ${APP_NAME}`
+    headingRef.current?.focus()
+  }, [])
 
   return (
     <main
@@ -17,11 +17,7 @@ export const NotFound = () => {
       tabIndex={-1}
       className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 outline-none"
     >
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-        className="text-2xl font-bold tracking-tight outline-none"
-      >
+      <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight outline-none">
         Page not found
       </h1>
       <p className="text-sm text-gray-500">
@@ -34,5 +30,5 @@ export const NotFound = () => {
         Go back home
       </Link>
     </main>
-  );
-};
+  )
+}

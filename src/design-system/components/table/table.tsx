@@ -1,4 +1,4 @@
-import * as React from 'react';
+import * as React from 'react'
 import {
   Cell,
   Column,
@@ -6,7 +6,7 @@ import {
   Table as AriaTable,
   TableBody as AriaTableBody,
   TableHeader as AriaTableHeader,
-} from 'react-aria-components';
+} from 'react-aria-components'
 import type {
   CellProps,
   ColumnProps,
@@ -14,34 +14,30 @@ import type {
   TableBodyProps,
   TableHeaderProps,
   TableProps,
-} from 'react-aria-components';
+} from 'react-aria-components'
 
-import { cn } from '@/shared/lib/cn';
+import { cn } from '@/shared/lib/cn'
 
-export const Table = React.forwardRef<
-  HTMLTableElement,
-  TableProps & { className?: string }
->(({ className, ...props }, ref) => (
-  <div className="relative w-full">
-    <AriaTable
-      ref={ref}
-      className={cn('w-full caption-bottom text-sm outline-none', className)}
-      {...props}
-    />
-  </div>
-));
-Table.displayName = 'Table';
+export const Table = React.forwardRef<HTMLTableElement, TableProps & { className?: string }>(
+  ({ className, ...props }, ref) => (
+    <div className="relative w-full">
+      <AriaTable
+        ref={ref}
+        className={cn('w-full caption-bottom text-sm outline-none', className)}
+        {...props}
+      />
+    </div>
+  ),
+)
+Table.displayName = 'Table'
 
 export const TableHeader = <T extends object>({
   className,
   ...props
 }: TableHeaderProps<T> & { className?: string }) => (
-  <AriaTableHeader
-    className={cn('sticky top-0 z-10', className)}
-    {...props}
-  />
-);
-TableHeader.displayName = 'TableHeader';
+  <AriaTableHeader className={cn('sticky top-0 z-10', className)} {...props} />
+)
+TableHeader.displayName = 'TableHeader'
 
 export const TableHead = React.forwardRef<
   HTMLTableCellElement,
@@ -58,19 +54,16 @@ export const TableHead = React.forwardRef<
     )}
     {...props}
   />
-));
-TableHead.displayName = 'TableHead';
+))
+TableHead.displayName = 'TableHead'
 
 export const TableBody = <T extends object>({
   className,
   ...props
 }: TableBodyProps<T> & { className?: string }) => (
-  <AriaTableBody
-    className={cn('[&_tr:last-child]:border-0', className)}
-    {...props}
-  />
-);
-TableBody.displayName = 'TableBody';
+  <AriaTableBody className={cn('[&_tr:last-child]:border-0', className)} {...props} />
+)
+TableBody.displayName = 'TableBody'
 
 export const TableRow = React.forwardRef<
   HTMLTableRowElement,
@@ -88,8 +81,8 @@ export const TableRow = React.forwardRef<
     )}
     {...props}
   />
-));
-TableRow.displayName = 'TableRow';
+))
+TableRow.displayName = 'TableRow'
 
 export const TableCell = React.forwardRef<
   HTMLTableCellElement,
@@ -104,5 +97,5 @@ export const TableCell = React.forwardRef<
     )}
     {...props}
   />
-));
-TableCell.displayName = 'TableCell';
+))
+TableCell.displayName = 'TableCell'

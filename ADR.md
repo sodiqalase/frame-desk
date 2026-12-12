@@ -71,9 +71,11 @@ The same `mockLink` is used by both the development Vite server (via `ApolloProv
 
 ```ts
 // Activating scenario F (action forbidden) in a test:
-setScenarioFlag(scenarioFlag.ActionForbidden);
+setScenarioFlag(scenarioFlag.ActionForbidden)
 // ... render and interact ...
-afterEach(() => { clearAllFlags(); });
+afterEach(() => {
+  clearAllFlags()
+})
 ```
 
 ### Consequences

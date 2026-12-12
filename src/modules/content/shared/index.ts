@@ -10,7 +10,7 @@ export {
   visibilityLabels,
   UNKNOWN_ERROR_CODE,
   UNKNOWN_ERROR_MESSAGE,
-} from './constants';
+} from './constants'
 
 export type {
   ContentType,
@@ -18,6 +18,6 @@ export type {
   ProcessingStatus,
   PublicationStatus,
   Visibility,
-} from './constants';
+} from './constants'
 
-export type { ContentConnection, ContentItem, MutationResult } from './types';
+export type { ContentConnection, ContentItem, MutationResult } from './types'

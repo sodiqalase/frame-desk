@@ -1,6 +1,6 @@
-import { cn } from '@/shared/lib/cn';
-import { bodySmallVariants } from './variants';
-import type { BodySmallProps } from './types';
+import { cn } from '@/shared/lib/cn'
+import { bodySmallVariants } from './variants'
+import type { BodySmallProps } from './types'
 
 export const BodySmall = ({
   as: Tag = 'p',
@@ -12,4 +12,4 @@ export const BodySmall = ({
   <Tag className={cn(bodySmallVariants({ color }), className)} {...props}>
     {children}
   </Tag>
-);
+)

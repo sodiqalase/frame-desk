@@ -1,47 +1,47 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 import {
   SelectRoot,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@/design-system/components/select/select';
-import { useIsMobile } from '@/shared/hooks/use-is-mobile';
-import { cn } from '@/shared/lib/cn';
+} from '@/design-system/components/select/select'
+import { useIsMobile } from '@/shared/hooks/use-is-mobile'
+import { cn } from '@/shared/lib/cn'
 
 export interface PaginationProps {
-  totalCount: number;
-  page: number;
-  pageSize: number;
-  pageSizeOptions?: readonly number[];
-  onPageChange: (page: number) => void;
-  onPageSizeChange: (pageSize: number) => void;
-  className?: string;
+  totalCount: number
+  page: number
+  pageSize: number
+  pageSizeOptions?: readonly number[]
+  onPageChange: (page: number) => void
+  onPageSizeChange: (pageSize: number) => void
+  className?: string
 }
 
 const buildPageList = (currentPage: number, totalPages: number): (number | '…')[] => {
   if (totalPages <= 7) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
+    return Array.from({ length: totalPages }, (_, i) => i + 1)
   }
 
-  const pages: (number | '…')[] = [1];
+  const pages: (number | '…')[] = [1]
 
-  if (currentPage > 3) pages.push('…');
+  if (currentPage > 3) pages.push('…')
 
-  const rangeStart = Math.max(2, currentPage - 1);
-  const rangeEnd = Math.min(totalPages - 1, currentPage + 1);
-  for (let i = rangeStart; i <= rangeEnd; i++) pages.push(i);
+  const rangeStart = Math.max(2, currentPage - 1)
+  const rangeEnd = Math.min(totalPages - 1, currentPage + 1)
+  for (let i = rangeStart; i <= rangeEnd; i++) pages.push(i)
 
-  if (currentPage < totalPages - 2) pages.push('…');
+  if (currentPage < totalPages - 2) pages.push('…')
 
-  pages.push(totalPages);
-  return pages;
-};
+  pages.push(totalPages)
+  return pages
+}
 
 interface PageButtonProps {
-  page: number;
-  isActive: boolean;
-  onClick: () => void;
+  page: number
+  isActive: boolean
+  onClick: () => void
 }
 
 const PageButton = ({ page, isActive, onClick }: PageButtonProps) => (
@@ -51,7 +51,7 @@ const PageButton = ({ page, isActive, onClick }: PageButtonProps) => (
     aria-label={`Page ${page}`}
     aria-current={isActive ? 'page' : undefined}
     className={cn(
-      'flex size-8 items-center justify-center rounded-lg text-xs outline-none transition-colors',
+      'flex size-8 items-center justify-center rounded-lg text-xs transition-colors outline-none',
       'focus-visible:ring-2 focus-visible:ring-primary',
       isActive
         ? 'border border-primary bg-sidebar-accent font-semibold text-primary'
@@ -60,10 +60,10 @@ const PageButton = ({ page, isActive, onClick }: PageButtonProps) => (
   >
     {page}
   </button>
-);
+)
 
-import { PAGE_SIZE_OPTIONS } from './constants';
-export { PAGE_SIZE_OPTIONS };
+import { PAGE_SIZE_OPTIONS } from './constants'
+export { PAGE_SIZE_OPTIONS }
 
 export const Pagination = ({
   totalCount,
@@ -74,26 +74,30 @@ export const Pagination = ({
   onPageSizeChange,
   className,
 }: PaginationProps) => {
-  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize))
 
-  const firstItem = Math.min((page - 1) * pageSize + 1, totalCount);
-  const lastItem = Math.min(page * pageSize, totalCount);
+  const firstItem = Math.min((page - 1) * pageSize + 1, totalCount)
+  const lastItem = Math.min(page * pageSize, totalCount)
 
-  const pageList = buildPageList(page, totalPages);
+  const pageList = buildPageList(page, totalPages)
 
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile()
 
-  const handlePrev = () => { if (page > 1) onPageChange(page - 1); };
-  const handleNext = () => { if (page < totalPages) onPageChange(page + 1); };
+  const handlePrev = () => {
+    if (page > 1) onPageChange(page - 1)
+  }
+  const handleNext = () => {
+    if (page < totalPages) onPageChange(page + 1)
+  }
 
   const pageSizeSelector = (
     <div className="flex items-center gap-2">
-      <span className="whitespace-nowrap text-xs text-muted">Rows per page</span>
+      <span className="text-xs whitespace-nowrap text-muted">Rows per page</span>
       <SelectRoot
         aria-label="Rows per page"
         selectedKey={String(pageSize)}
         onSelectionChange={(key) => {
-          onPageSizeChange(Number(key));
+          onPageSizeChange(Number(key))
         }}
       >
         <SelectTrigger className="h-8 w-20 text-xs" />
@@ -106,7 +110,7 @@ export const Pagination = ({
         </SelectContent>
       </SelectRoot>
     </div>
-  );
+  )
 
   const pageControls = (
     <div className="flex items-center gap-1">
@@ -117,7 +121,7 @@ export const Pagination = ({
         aria-label="Previous page"
         aria-disabled={page <= 1}
         className={cn(
-          'flex size-8 items-center justify-center rounded-lg outline-none transition-colors',
+          'flex size-8 items-center justify-center rounded-lg transition-colors outline-none',
           'focus-visible:ring-2 focus-visible:ring-primary',
           'hover:bg-sidebar-accent disabled:cursor-not-allowed disabled:opacity-40',
         )}
@@ -151,7 +155,7 @@ export const Pagination = ({
         aria-label="Next page"
         aria-disabled={page >= totalPages}
         className={cn(
-          'flex size-8 items-center justify-center rounded-lg outline-none transition-colors',
+          'flex size-8 items-center justify-center rounded-lg transition-colors outline-none',
           'focus-visible:ring-2 focus-visible:ring-primary',
           'hover:bg-sidebar-accent disabled:cursor-not-allowed disabled:opacity-40',
         )}
@@ -159,11 +163,12 @@ export const Pagination = ({
         <ChevronRight className="size-3.5" aria-hidden="true" />
       </button>
     </div>
-  );
+  )
 
-  const summaryText = totalCount === 0
-    ? 'No items'
-    : `Showing ${firstItem}–${lastItem} of ${totalCount.toLocaleString()} item${totalCount !== 1 ? 's' : ''}`;
+  const summaryText =
+    totalCount === 0
+      ? 'No items'
+      : `Showing ${firstItem}–${lastItem} of ${totalCount.toLocaleString()} item${totalCount !== 1 ? 's' : ''}`
 
   if (isMobile) {
     return (
@@ -177,7 +182,7 @@ export const Pagination = ({
         {pageControls}
         {pageSizeSelector}
       </nav>
-    );
+    )
   }
 
   return (
@@ -193,10 +198,10 @@ export const Pagination = ({
       <div className="ml-auto flex flex-wrap items-center gap-3">
         {pageControls}
 
-        <p className="whitespace-nowrap text-xs text-muted" aria-live="polite">
+        <p className="text-xs whitespace-nowrap text-muted" aria-live="polite">
           {summaryText}
         </p>
       </div>
     </nav>
-  );
-};
+  )
+}

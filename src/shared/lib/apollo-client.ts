@@ -1,5 +1,5 @@
-import { ApolloClient, InMemoryCache } from '@apollo/client';
-import type { ApolloLink } from '@apollo/client';
+import { ApolloClient, InMemoryCache } from '@apollo/client'
+import type { ApolloLink } from '@apollo/client'
 
 export const createApolloClient = (terminatingLink: ApolloLink) =>
   new ApolloClient({
@@ -11,4 +11,4 @@ export const createApolloClient = (terminatingLink: ApolloLink) =>
         },
       },
     }),
-  });
+  })

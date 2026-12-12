@@ -1,3 +1,3 @@
 export interface UseWorkspaceSetupResult {
-  isError: boolean;
+  isError: boolean
 }
