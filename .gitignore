@@ -36,6 +36,7 @@ Thumbs.db
 !.vscode/settings.json
 .idea
 .cursor/
+AGENTS.md
 *.suo
 *.ntvs*
 *.njsproj
