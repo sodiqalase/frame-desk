@@ -1,0 +1,72 @@
+---
+description: Variable and function naming conventions for this project
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Variable Naming
+
+See `typescript.mdc` for type and interface naming rules.
+
+## Casing
+
+| What | Casing | Example |
+|---|---|---|
+| Variables and functions | camelCase | `totalAmount`, `formatAmount` |
+| `as const` objects | camelCase | `transactionStatus` |
+| Fixed primitive values in `constants.ts` | UPPER_SNAKE_CASE | `TRANSACTIONS_PAGE_SIZE` |
+| Components, types, interfaces | PascalCase | `TransactionRow`, `UserProfile` |
+
+## Say what it holds
+- Use full words: `transaction`, not `txn` or `t`. `id`, `url`, `api` and `i` in a short loop are fine.
+- Avoid vague names such as `data`, `info`, `item`, `temp` or `result`. Rename on destructuring:
+
+```ts
+// Avoid
+const { data, isLoading } = useQuery(...);
+
+// Prefer
+const { data: transactions, isLoading: isLoadingTransactions } = useQuery(...);
+```
+
+- Include units where they matter: `timeoutMs`, `amountInKobo`.
+- Don't repeat the type in the name: `transactions`, not `transactionArray`.
+
+## By kind
+- Booleans start with `is`, `has`, `can` or `should`: `isLoading`, `hasError`, `canDelete`. Avoid negatives: `isValid`, not `isNotValid`.
+- Arrays are plural (`transactions`); one element is singular (`transaction`).
+- Maps and lookups describe both key and value: `categoryById`, `userByEmail`.
+
+## Functions and events
+- Functions start with a verb: `getTransactionStatus`, `formatAmount`, `validateForm`.
+- Event handlers inside a component use `handle`: `handleDelete`, `handleFormSubmit`.
+- Callback props use `on`: `onDelete`, `onValueChange`.
+- Hooks start with `use`: `useTransactionFilter`, `useWorkspaceContent`.
+
+## State
+Name state pairs consistently. The setter always mirrors the state variable:
+
+```ts
+const [isOpen, setIsOpen] = useState(false);
+const [activeWorkspaceId, setActiveWorkspaceId] = useState<string | null>(null);
+```
+
+## Good vs avoid
+
+```ts
+// Avoid
+const d = list.filter((x) => x.s === 'failed');
+
+// Prefer
+const failedTransactions = transactions.filter(
+  (transaction) => transaction.status === transactionStatus.Failed,
+);
+```
+
+```ts
+// Avoid — vague async function name
+const fetchData = async () => { ... };
+
+// Prefer — name describes what is fetched and returned
+const fetchWorkspaceContent = async (workspaceId: string): Promise<ContentItem[]> => { ... };
+```

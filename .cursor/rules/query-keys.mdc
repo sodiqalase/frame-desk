@@ -1,0 +1,93 @@
+---
+description: TanStack Query key factory conventions — location, shape, usage and invalidation
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Query Keys
+
+For TanStack Query (`@tanstack/react-query`).
+
+## Location
+Each module has one key factory in `shared/query-keys.ts`. It lives in `shared/` because one feature often invalidates another's data (adding a transaction refreshes the list), and features cannot import from each other. See `feature-structure.mdc` for boundary rules.
+
+```
+src/modules/transactions/
+└── shared/
+    └── query-keys.ts   # all transaction query keys
+```
+
+## Factory
+Never write a key inline in a component or hook. Name the factory `<entity>Keys` in camelCase. See `variable-naming.mdc` for casing conventions.
+
+```ts
+import type { TransactionFilters } from './types';
+
+export const transactionKeys = {
+  all: ['transactions'] as const,
+  lists: () => [...transactionKeys.all, 'list'] as const,
+  list: (filters: TransactionFilters) =>
+    [...transactionKeys.lists(), filters] as const,
+  details: () => [...transactionKeys.all, 'detail'] as const,
+  detail: (id: string) => [...transactionKeys.details(), id] as const,
+} as const;
+```
+
+- Order from general to specific: `module → scope → parameters`.
+- Add an entry only when a query actually needs it. Don't speculate.
+- Don't share a key between `useQuery` and `useInfiniteQuery`; add a distinct `infinite` segment.
+
+```ts
+infinite: (filters: TransactionFilters) =>
+  [...transactionKeys.lists(), 'infinite', filters] as const,
+```
+
+## Parameters
+- Everything the `queryFn` uses to fetch must appear in the key: ids, filters, sort order, page cursors.
+- Pass filters as one object. Object property order doesn't matter; array item order does.
+- Keys must be serialisable — no functions, class instances or symbols.
+- Never put tokens, secrets or sensitive data in a key; they appear in DevTools.
+
+## Usage
+
+```ts
+// transaction-list/api/use-transaction-list-api.ts
+const useTransactionListApi = (filters: TransactionFilters) =>
+  useQuery({
+    queryKey: transactionKeys.list(filters),
+    queryFn: () => getTransactions(filters),
+  });
+```
+
+`staleTime`, `gcTime` and other cache options belong at the call site, not inside the factory.
+
+## Invalidation
+After a mutation, invalidate the **narrowest** key that covers the changed data. Never call `invalidateQueries()` without a key.
+
+```ts
+// add-transaction/api/use-add-transaction-api.ts
+const useAddTransactionApi = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: addTransaction,
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: transactionKeys.lists() }),
+  });
+};
+```
+
+| Operation | Invalidation strategy |
+|---|---|
+| Add | `invalidateQueries({ queryKey: keys.lists() })` |
+| Update | `invalidateQueries({ queryKey: keys.detail(id) })` + `keys.lists()` |
+| Delete | `removeQueries({ queryKey: keys.detail(id) })` + invalidate `keys.lists()` |
+
+## Testing
+Mutation hook tests assert which keys are invalidated. Use the factory — never copy the array literal — so a key change breaks the test rather than silently passing.
+
+```ts
+expect(queryClient.invalidateQueries).toHaveBeenCalledWith({
+  queryKey: transactionKeys.lists(),
+});
+```

@@ -1,0 +1,337 @@
+/* ============================================================
+   Moniebook Design Tokens — extracted from /dashboard/categories
+   Source: https://moniebook.moniepoint.com
+   NOTE: Numbered tokens are ranked by usage frequency.
+         Rename to semantic names before using in production.
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   TYPOGRAPHY
+   ---------------------------------------------------------- */
+:root {
+  /* Font families */
+  --font-primary: Inter, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  --font-ibm-plex-mono: "IBM Plex Mono", monospace;
+  --font-general-sans: GeneralSans, sans-serif;
+
+  /* Font sizes */
+  --text-xs: 10px;    /* 1rem base → utility/caption */
+  --text-sm: 12px;    /* table headers, labels */
+  --text-base: 14px;  /* body, nav items, inputs */
+  --text-md: 16px;    /* h3, section headings */
+  --text-lg: 24px;    /* h2, page titles */
+
+  /* Font weights */
+  --font-weight-regular:   400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+
+  /* Line heights */
+  --leading-xs:   15px;    /* 10px text */
+  --leading-sm:   18px;    /* 12px text */
+  --leading-base: 20px;    /* 14px text */
+  --leading-md:   24px;    /* 16px text */
+  --leading-lg:   31.2px;  /* 24px heading */
+
+  /* Letter spacings */
+  --tracking-title:       -0.47px;  /* h3 / section titles */
+  --tracking-subtitle:    -0.26px;  /* h2 / page titles */
+  --tracking-body:        -0.09px;  /* body paragraphs */
+  --tracking-body-small:   0.01px;  /* small label text */
+  --tracking-wide:          0.3px;  /* emphasis / wide */
+}
+
+/* ----------------------------------------------------------
+   COLOR — CONTENT (TEXT)
+   ---------------------------------------------------------- */
+:root {
+  /* Site-declared semantic names */
+  --color-content-heading-default:        #08080c;  /* h2, page titles */
+  --color-content-heading-alternative:    #1d1f26;  /* alt headings */
+  --color-content-body-default:           #1d1f26;  /* primary body copy */
+  --color-content-subtext-default:        #3b4454;  /* secondary text, table cells */
+  --color-content-subtext-alternative:    #5b687b;  /* muted text */
+  --color-content-label-default:          #a1abbf;  /* table column headers */
+  --color-content-label-alternative:      #768498;  /* nav items (inactive) */
+  --color-content-labels:                 #a9b2c4;  /* form labels */
+  --color-content-link-default:           #0357ee;  /* inline links */
+  --color-content-info-main-default:      #4e73c8;  /* info text */
+  --color-content-red-d6:                 #7f2c07;  /* destructive text */
+  --color-neutral-black:                  #010205;  /* near-black */
+  --color-neutral-s19:                    #0a0a0a;  /* deepest text */
+
+  /* Inferred from usage */
+  --color-text-1: rgb(44, 52, 68);    /* base body (#2c3444) */
+  --color-text-2: rgb(8, 8, 12);      /* headings (#08080c) */
+  --color-text-3: rgb(118, 132, 152); /* nav/label (#768498) */
+  --color-text-4: rgb(41, 95, 204);   /* active nav (#295fcc) */
+  --color-text-5: rgb(125, 129, 138); /* table header (#7d818a) */
+  --color-text-6: rgb(41, 42, 46);    /* input / default (#29292e) */
+  --color-text-7: rgb(59, 68, 84);    /* table cell (#3b4454) */
+  --color-text-8: rgb(10, 10, 10);    /* paragraph (#0a0a0a) */
+  --color-text-9: rgb(24, 104, 219);  /* primary action (#1868db) */
+}
+
+/* ----------------------------------------------------------
+   COLOR — BACKGROUND & SURFACE
+   ---------------------------------------------------------- */
+:root {
+  /* Site-declared semantic names */
+  --color-background-card-default:        #ffffff;
+  --color-background-page-overlay:        #f1f2f4;
+  --color-background-inset-default:       #f6f7f9;
+  --color-background-section:             #f6f7f9;
+  --color-background-sidebar-faded:       #fdfdfd;
+  --color-background-sidebar-faded2:      #fcfcfc;
+  --color-background-banner:              #080f210a;
+  --color-background-info-default:        #f6f9fc;
+  --color-background-yellow-l4:           #fdedd6;
+  --color-background-lime-300:            #b3df72;
+  --color-headless-surface:               #fcfcfd;
+  --color-headless-stroke:                #f0f2f4;
+  --color-headless-darkest:               #090b11;
+  --color-input-filled-disabled:          #f6f7f9;
+  --color-ui-input-outline-hovered:       #f6f7f9;
+  --color-modal-overlay:                  #050c1f75;
+  --color-new-blanket-default:            #050c1f75;
+
+  /* Inferred from usage */
+  --color-bg-1: rgb(255, 255, 255);         /* card / page (#ffffff) */
+  --color-bg-2: rgb(253, 253, 253);         /* sidebar (#fdfdfd) */
+  --color-bg-3: rgb(246, 248, 254);         /* active nav / highlight (#f6f8fe) */
+  --color-bg-4: rgb(41, 95, 204);           /* dark blue surface (#295fcc) */
+  --color-bg-5: rgb(24, 104, 219);          /* primary CTA (#1868db) */
+  --color-bg-6: rgb(233, 242, 254);         /* light blue tint (#e9f2fe) */
+  --color-bg-7: rgba(30, 30, 30, 0.9);      /* dark overlay */
+}
+
+/* ----------------------------------------------------------
+   COLOR — BORDER
+   ---------------------------------------------------------- */
+:root {
+  /* Site-declared semantic names */
+  --color-ui-border-default:              #e6e7eb;
+  --color-ui-border-active:               #246df0;
+  --color-ui-border-alternative:          #f0f2f4;
+  --color-border-default:                 #080f211c;
+  --color-neutral-s4:                     #e6e7eb;  /* alias */
+  --color-neutral-s5:                     #d9dce3;
+  --color-neutral-s22:                    #e3e4eb;
+  --color-neutral-s23:                    #ecedf4;
+  --color-grey-5:                         #d9dce3;
+  --color-modal-border-arbitrary:         #e2e4e8;
+  --color-input-border-arbitrary:         #e2e4e8;
+  --color-item-border-arbitrary:          #d1d5db;
+  --color-headless-stroke:                #f0f2f4;
+
+  /* Inferred from usage */
+  --color-border-1: rgb(221, 222, 225);       /* subtle separator (#dddee1) */
+  --color-border-2: rgb(230, 231, 235);       /* sidebar / card edge (#e6e7eb) */
+  --color-border-3: rgba(8, 15, 33, 0.11);    /* input outline */
+  --color-border-4: rgb(70, 136, 236);        /* focus ring (#4688ec) */
+}
+
+/* ----------------------------------------------------------
+   COLOR — PRIMARY / BRAND
+   ---------------------------------------------------------- */
+:root {
+  --color-primary:                        #246df0;  /* brand blue */
+  --color-primary2:                       #3581f3;
+  --color-primaryColor-l3:                #e1ebfd;  /* light tint */
+  --color-new-blue-100:                   #e9f2fe;
+  --color-new-blue-250:                   #adcbfb;
+  --color-new-blue-300:                   #8fb8f6;
+  --color-new-blue-500:                   #4688ec;
+  --color-new-blue-600:                   #357de8;
+  --color-new-blue-700:                   #1868db;  /* primary CTA button */
+  --color-new-blue-800:                   #1558bc;
+  --color-new-blue-850:                   #144794;
+  --color-action-default-filled-default:  #246df0;
+  --color-actions-ghost-default:          #e1ebfd;
+  --color-actions-ghost-pressed:          #9dbdf8;
+  --color-feedback-default-filled-default:#246df0;
+  --color-feedback-default-ghost-default: #f2f7fe;
+  --color-feedback-default-ghost-pressed: #c5d8fb;
+  --color-feedback-default-ghost-text:    #246df0;
+  --color-feedback-default-filled-text:   #ffffff;
+}
+
+/* ----------------------------------------------------------
+   COLOR — FEEDBACK (STATUS)
+   ---------------------------------------------------------- */
+:root {
+  /* Success */
+  --color-feedback-success-filled-default:  #159f4c;
+  --color-feedback-success-ghost-default:   #e3f6eb;
+  --color-feedback-success-ghost-text:      #0f7037;
+  --color-new-green-100:                    #dcfff1;
+  --color-new-green-500:                    #2abb7f;
+  --color-mb-accent-green-100:              #effdf4;
+  --color-chip-green-bg:                    #effdf4;
+  --color-chip-green-content:               #17803d;
+  --color-badge-success-bg-arbitrary:       #128941;
+  --color-success-text-arbitrary:           #36c06d;
+  --color-jade-green:                       #3cb179;
+
+  /* Danger / Error */
+  --color-feedback-error:                   #e94444;
+  --color-feedback-danger-filled-default:   #cb3b3c;
+  --color-feedback-danger-ghost-default:    #fce9e9;
+  --color-feedback-danger-ghost-text:       #8f2a2b;
+  --color-new-red-100:                      #ffeceb;
+  --color-new-red-300:                      #fd9891;
+  --color-new-red-700:                      #c9372c;
+  --color-new-red-800:                      #ae2e24;
+  --color-new-red-850:                      #872821;
+  --color-new-red-900:                      #5d1f1a;
+  --color-red:                              #e94444;
+  --color-chip-red-bg:                      #fce2e6;
+  --color-chip-red-content:                 #d72947;
+  --color-pill-red-bg:                      #fbdada;
+  --color-pill-red-text:                    #af3333;
+  --color-secondary-red-70:                 #ee7980;
+
+  /* Warning */
+  --color-feedback-warning-filled-default:  #e78b01;
+  --color-feedback-warning-ghost-default:   #fef8e1;
+  --color-feedback-warning-ghost-text:      #624e05;
+  --color-new-orange-300:                   #fbc828;
+  --color-new-orange-400:                   #fca700;
+  --color-new-orange-600:                   #e06c00;
+  --color-new-orange-700:                   #bd5b00;
+  --color-new-orange-800:                   #9e4c00;
+  --color-chip-yellow-bg:                   #fdf2d2;
+  --color-chip-yellow-content:              #dc8a00;
+  --color-pill-yellow-bg:                   #fdeba8;
+  --color-pill-yellow-text:                 #896c03;
+
+  /* Information */
+  --color-feedback-information-outline-text: #246df0;
+
+  /* Neutral feedback */
+  --color-feedback-neutral-filled-default:  #08080c;
+  --color-feedback-neutral-filled-text:     #ffffff;
+  --color-feedback-neutral-ghost-default:   #f1f2f4;
+  --color-feedback-neutral-ghost-text:      #010205;
+  --color-feedback-neutral-outline-default: #d9dce3;
+  --color-feedback-neutral-outline-text:    #010205;
+}
+
+/* ----------------------------------------------------------
+   COLOR — NEUTRALS SCALE
+   ---------------------------------------------------------- */
+:root {
+  --color-neutral-s1:  #fbfcfd;
+  --color-neutral-s2:  #f6f7f9;
+  --color-neutral-s3:  #f1f2f4;
+  --color-neutral-s4:  #e6e7eb;
+  --color-neutral-s5:  #d9dce3;
+  --color-neutral-s6:  #bec6d5;
+  --color-neutral-s7:  #a1abbf;
+  --color-neutral-s9:  #768498;
+  --color-neutral-s10: #5b687b;
+  --color-neutral-s11: #3b4454;
+  --color-neutral-s12: #262a36;
+  --color-neutral-s13: #13131b;
+  --color-neutral-s14: #08080c;
+  --color-neutral-s15: #010205;
+  --color-new-neutral-100: #f8f8f8;
+  --color-new-neutral-200: #f0f1f2;
+  --color-new-neutral-300: #dddee1;
+  --color-new-neutral-400: #b7b9be;
+  --color-new-neutral-500: #8c8f97;
+  --color-new-neutral-600: #7d818a;
+  --color-new-neutral-700: #6b6e76;
+  --color-new-neutral-800: #505258;
+  --color-new-neutral-900: #3b3d42;
+  --color-new-neutral-1000: #292a2e;
+  --color-new-neutral-1100: #1e1f21;
+  --color-new-neutral-white: #ffffff;
+  --color-white:            #ffffff;
+  --color-black:            #2c3444;
+  --color-trueBlack:        #000000;
+}
+
+/* ----------------------------------------------------------
+   BORDER RADIUS
+   ---------------------------------------------------------- */
+:root {
+  --radius-2:   2px;    /* 0.2rem */
+  --radius-3:   3px;    /* 0.3rem */
+  --radius-4:   4px;    /* 0.4rem — tags/chips (small) */
+  --radius-6:   6px;    /* 0.6rem — buttons, inputs, dropdowns */
+  --radius-8:   8px;    /* 0.8rem — cards (medium) */
+  --radius-10:  10px;   /* 1rem */
+  --radius-11:  11px;   /* 1.1rem */
+  --radius-12:  12px;   /* 1.2rem */
+  --radius-14:  14px;   /* 1.4rem */
+  --radius-16:  16px;   /* 1.6rem */
+  --radius-20:  20px;   /* 2rem */
+  --radius-25:  25px;   /* 2.5rem */
+  --radius-32:  32px;   /* 3.2rem */
+  --radius-48:  48px;   /* 4.8rem */
+  --radius-60:  60px;   /* 6rem */
+  --radius-64:  64px;   /* 6.4rem — pill / fully rounded */
+  --radius-full: 9999px;
+  /* Tailwind aliases */
+  --radius-sm:  4px;
+  --radius-md:  6px;    /* alias for radius-6 */
+  --radius-lg:  8px;
+  --radius-xl:  12px;
+  --radius-2xl: 16px;
+}
+
+/* ----------------------------------------------------------
+   SPACING
+   ---------------------------------------------------------- */
+:root {
+  --spacing-1:   2px;
+  --spacing-2:   8px;
+  --spacing-3:  12px;
+  --spacing-4:  14px;
+  --spacing-5:  16px;
+  --spacing-6:  24px;
+  --spacing-7:  32px;
+  --spacing-8:  40px;
+  /* Named spacing from token system */
+  --spacing-32:  32px;
+  --spacing-24px: 24px;
+  --spacing-32px: 32px;
+  --spacing-48px: 48px;
+}
+
+/* ----------------------------------------------------------
+   SHADOWS
+   ---------------------------------------------------------- */
+:root {
+  --shadow-none: none;
+  /* No box-shadows observed on this page, keeping placeholder */
+  --shadow-sm:   0 1px 2px rgba(8, 15, 33, 0.08);
+  --shadow-md:   0 4px 8px rgba(8, 15, 33, 0.08);
+}
+
+/* ----------------------------------------------------------
+   ANIMATION / TRANSITIONS
+   ---------------------------------------------------------- */
+:root {
+  --default-transition-duration:        0.15s;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in:     cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:    cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-ease:   ease;
+}
+
+/* ----------------------------------------------------------
+   Z-INDEX
+   ---------------------------------------------------------- */
+:root {
+  --z-base:    1;
+  --z-raised:  10;
+  --z-overlay: 2147483646; /* max browser z-index */
+}
