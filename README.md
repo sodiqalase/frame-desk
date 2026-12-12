@@ -236,6 +236,5 @@ All architectural decisions, data flow design, Apollo cache strategy, failure sc
 ## Known gaps and timebox notes
 
 - **Thumbnails** — `thumbnailUrl` values are `picsum.photos` URLs; they load correctly in the browser but are not checked in tests.
-- **Deployed preview** — not included; `pnpm build` produces a fully static build that can be deployed to any static host.
 - **Real-time permission polling** — Scenario B requires a manual trigger (scenario flag or role switcher); a production system would use a WebSocket or polling mechanism.
 - **Pagination** — cursor-based pagination is implemented in the mock (page, pageSize, hasNextPage) and in the UI; the mock data set is 20 items per workspace so both pages are exercisable.
