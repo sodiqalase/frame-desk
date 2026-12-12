@@ -11,14 +11,15 @@ Accessibility is non-negotiable. A component that cannot be used with a keyboard
 ## Folder structure
 Each component lives in its own folder.
 
-> **Non-negotiable: never declare a `type` or `interface` inside a `.tsx` file.**
-> Every prop type, variant union, and shared type belongs in the collocated `types.ts`.
-> This includes inline component-local types — if it's a `type` or `interface`, it goes in `types.ts`, always.
+> **Non-negotiable: never declare a `type` or `interface` inside any source file — `.tsx`, `.ts`, hook files, or API files.**
+> Every prop type, result interface, variant union, and shared type belongs in the nearest co-located `types.ts`.
+> This includes private internal types used only within that one file.
 
 ```
 components/transaction-row/
-├── transaction-row.tsx   # NO type/interface declarations — only the component
-├── types.ts              # TransactionRowProps and all related types
+├── transaction-row.tsx       # NO type/interface declarations — only the component
+├── use-transaction-row.ts    # NO type/interface declarations — only the hook logic
+├── types.ts                  # TransactionRowProps, UseTransactionRowResult, and all related types
 └── __tests__/
     └── transaction-row.test.tsx
 ```
@@ -28,9 +29,16 @@ components/transaction-row/
 type ButtonProps = { label: string };
 export const Button = ({ label }: ButtonProps) => <button>{label}</button>;
 
-// ✅ GOOD — type lives in types.ts, imported into the component
+// ❌ BAD — interface declared inside a hook .ts file
+interface UseCounterResult { count: number; increment: () => void; }
+export const useCounter = (): UseCounterResult => { ... };
+
+// ✅ GOOD — all types live in types.ts, imported into the component or hook
 import type { ButtonProps } from './types';
 export const Button = ({ label }: ButtonProps) => <button>{label}</button>;
+
+import type { UseCounterResult } from './types';
+export const useCounter = (): UseCounterResult => { ... };
 ```
 
 ## Size and responsibility
@@ -38,6 +46,7 @@ export const Button = ({ label }: ButtonProps) => <button>{label}</button>;
 - Split when a component handles several concerns, has hard-to-follow JSX, or passes props through layers that don't use them. ~150 lines is a signal to look.
 - Don't split just to shorten a file. Every component must have a name that explains it.
 - Move logic to `hooks/`, pure functions to `utils/`. Never define a component inside another component.
+- When a component contains API calls, form logic, async handlers, or domain state, see `presentational-components.mdc` for the extraction pattern.
 
 ## Accessibility (WCAG 2.2 AA)
 - Use native elements first: `button` for actions, `a` for navigation. Never a clickable `div`.
@@ -140,9 +149,29 @@ Keep behaviour separate from styling. Expose state as data attributes (`data-ope
 - Avoid nested ternaries; use early returns or extracted variables.
 - Add `memo`, `useMemo` or `useCallback` only for a measured performance need.
 
+## Code comments
+
+Source files must not contain explanatory comments. Code should be self-documenting through descriptive names, small functions and clear structure.
+
+The only permitted exceptions are `eslint-disable` suppressions. Each suppression must appear on the line immediately before the offending line and must not span whole files.
+
+```ts
+// ✅ OK — targeted suppression with the exact rule name
+// eslint-disable-next-line @typescript-eslint/no-misused-promises
+onSubmit={handleFormSubmit}
+
+// ❌ NOT OK — explanatory comment
+// Set the page back to 1 when filters change
+setPage(1);
+
+// ❌ NOT OK — file-level disable
+/* eslint-disable @typescript-eslint/no-explicit-any */
+```
+
 ## Checklist before marking done
 - [ ] Usable with keyboard only; focus ring is visible
 - [ ] Accessible name and role queryable with `getByRole`
-- [ ] **No `type` or `interface` declarations in any `.tsx` file** — all types are in `types.ts`
+- [ ] **No `type` or `interface` declarations in any source file** — all types are in `types.ts`
+- [ ] No explanatory code comments — only `eslint-disable` suppressions where needed
 - [ ] Loading, empty, error and disabled states handled where relevant
 - [ ] Tests follow `testing.mdc`

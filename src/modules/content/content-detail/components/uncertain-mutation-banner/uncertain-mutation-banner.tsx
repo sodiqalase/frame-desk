@@ -1,16 +1,7 @@
-// UncertainMutationBanner — Scenario C.
-// Shown when a publish request times out before the client receives a response.
-// The server may have processed the request successfully or may not have — the
-// final state is unknown until the user explicitly re-checks.
-
 import { Clock, RefreshCw } from 'lucide-react';
 import { Button } from 'react-aria-components';
 
-interface UncertainMutationBannerProps {
-  /** Called when the user clicks "Re-check status". */
-  onRecheck: () => void;
-  isRechecking?: boolean;
-}
+import type { UncertainMutationBannerProps } from './types';
 
 export const UncertainMutationBanner = ({
   onRecheck,

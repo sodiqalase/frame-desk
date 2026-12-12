@@ -1,6 +1,3 @@
-// Badge — status chip primitive.
-// Variants map to the design token colour groups (success, warning, error, neutral).
-
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 

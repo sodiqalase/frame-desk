@@ -1,7 +1,3 @@
-// storage — typed localStorage wrapper.
-// Lives in lib/ because it touches a browser API (localStorage).
-// Callers in app/ and modules/ import this; never access localStorage directly.
-
 export const storage = {
   get: <T>(key: string): T | null => {
     try {
@@ -16,7 +12,7 @@ export const storage = {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // Silently swallow — storage may be unavailable (private mode, quota exceeded).
+      void 0;
     }
   },
 
@@ -24,7 +20,7 @@ export const storage = {
     try {
       localStorage.removeItem(key);
     } catch {
-      // Silently swallow.
+      void 0;
     }
   },
 };

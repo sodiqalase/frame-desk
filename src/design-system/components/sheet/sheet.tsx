@@ -1,14 +1,3 @@
-// Sheet — right-side slide-over panel built on react-aria Modal primitives.
-//
-// API mirrors shadcn Sheet. Opens as a fixed right panel with overlay.
-//
-// Accessibility:
-//   • Dialog traps focus while open (react-aria default)
-//   • Closes on Escape or overlay click (isDismissable)
-//   • Focus returns to trigger on close (react-aria default)
-//   • aria-labelledby wired via SheetTitle → DialogTitle
-//   • aria-describedby wired via SheetDescription → DialogDescription
-
 import * as React from 'react';
 import { X } from 'lucide-react';
 import {
@@ -25,8 +14,6 @@ import type {
 } from 'react-aria-components';
 
 import { cn } from '@/shared/lib/cn';
-
-// ─── SheetOverlay ─────────────────────────────────────────────────────────────
 
 export const SheetOverlay = React.forwardRef<
   HTMLDivElement,
@@ -45,12 +32,9 @@ export const SheetOverlay = React.forwardRef<
 ));
 SheetOverlay.displayName = 'SheetOverlay';
 
-// ─── SheetContent ─────────────────────────────────────────────────────────────
-
 interface SheetContentProps extends DialogProps {
   className?: string;
   children?: React.ReactNode;
-  /** 'right' (default) slides in from the right; 'bottom' slides up from the bottom. */
   side?: 'right' | 'bottom';
 }
 
@@ -83,8 +67,6 @@ export const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
 );
 SheetContent.displayName = 'SheetContent';
 
-// ─── SheetHeader ──────────────────────────────────────────────────────────────
-
 export const SheetHeader = ({
   className,
   ...props
@@ -99,8 +81,6 @@ export const SheetHeader = ({
 );
 SheetHeader.displayName = 'SheetHeader';
 
-// ─── SheetTitle ───────────────────────────────────────────────────────────────
-
 export const SheetTitle = ({
   className,
   ...props
@@ -114,8 +94,6 @@ export const SheetTitle = ({
 );
 SheetTitle.displayName = 'SheetTitle';
 
-// ─── SheetDescription ─────────────────────────────────────────────────────────
-
 export const SheetDescription = ({
   className,
   ...props
@@ -127,8 +105,6 @@ export const SheetDescription = ({
   />
 );
 SheetDescription.displayName = 'SheetDescription';
-
-// ─── SheetCloseButton ─────────────────────────────────────────────────────────
 
 export const SheetCloseButton = ({ className }: { className?: string }) => (
   <Button
@@ -146,8 +122,6 @@ export const SheetCloseButton = ({ className }: { className?: string }) => (
 );
 SheetCloseButton.displayName = 'SheetCloseButton';
 
-// ─── SheetBody ────────────────────────────────────────────────────────────────
-
 export const SheetBody = ({
   className,
   ...props
@@ -158,8 +132,6 @@ export const SheetBody = ({
   />
 );
 SheetBody.displayName = 'SheetBody';
-
-// ─── SheetFooter ──────────────────────────────────────────────────────────────
 
 export const SheetFooter = ({
   className,
@@ -174,11 +146,5 @@ export const SheetFooter = ({
   />
 );
 SheetFooter.displayName = 'SheetFooter';
-
-// ─── Sheet (root trigger wrapper) ─────────────────────────────────────────────
-// Re-export ModalOverlay as the controlled root so callers do:
-//   <SheetOverlay isOpen={...} onOpenChange={...}>
-//     <SheetContent>...</SheetContent>
-//   </SheetOverlay>
 
 export { ModalOverlay as SheetRoot };

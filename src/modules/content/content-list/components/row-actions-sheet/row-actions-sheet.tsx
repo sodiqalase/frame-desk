@@ -1,8 +1,3 @@
-// RowActionsSheet — mobile bottom sheet that appears when a card is tapped.
-//
-// Shows "Actions" header + close button + action items.
-// Matches screenshot: bordered rounded-square close button, divider, action list.
-
 import { Eye } from 'lucide-react';
 import { Button } from 'react-aria-components';
 
@@ -12,19 +7,12 @@ import {
   SheetOverlay,
   SheetRoot,
 } from '@/design-system/components/sheet/sheet';
-import type { ContentItem } from '@/modules/content/shared/types';
-
-export interface RowActionsSheetProps {
-  item: ContentItem;
-  onViewDetails: (item: ContentItem) => void;
-  onClose: () => void;
-}
+import type { RowActionsSheetProps } from './types';
 
 export const RowActionsSheet = ({ item, onViewDetails, onClose }: RowActionsSheetProps) => (
   <SheetRoot isOpen onOpenChange={(open) => { if (!open) onClose(); }} isDismissable>
     <SheetOverlay />
     <SheetContent side="bottom" aria-label={`Actions for ${item.title}`}>
-      {/* Header */}
       <div className="flex items-center justify-between px-5 pb-3 pt-5">
         <span className="text-base font-semibold text-heading">Actions</span>
         <Button
@@ -36,10 +24,8 @@ export const RowActionsSheet = ({ item, onViewDetails, onClose }: RowActionsShee
         </Button>
       </div>
 
-      {/* Divider */}
       <div className="border-t border-border" />
 
-      {/* Actions */}
       <SheetBody className="px-0 py-2">
         <button
           type="button"

@@ -1,14 +1,3 @@
-// Table primitives — react-aria variant.
-//
-// Wraps react-aria Table/Column/Row/Cell with FrameDesk design tokens.
-// API is intentionally close to the HTML table API so callers stay familiar.
-//
-// Accessibility:
-//   • react-aria handles full keyboard navigation (arrow keys, Home/End)
-//   • Column headers announce sort state via aria-sort when isRowHeader is set
-//   • Row selection announced via aria-selected
-//   • Use `aria-label` on <Table> to identify the table to screen readers
-
 import * as React from 'react';
 import {
   Cell,
@@ -29,8 +18,6 @@ import type {
 
 import { cn } from '@/shared/lib/cn';
 
-// ─── Table ────────────────────────────────────────────────────────────────────
-
 export const Table = React.forwardRef<
   HTMLTableElement,
   TableProps & { className?: string }
@@ -45,22 +32,16 @@ export const Table = React.forwardRef<
 ));
 Table.displayName = 'Table';
 
-// ─── TableHeader ──────────────────────────────────────────────────────────────
-
 export const TableHeader = <T extends object>({
   className,
   ...props
 }: TableHeaderProps<T> & { className?: string }) => (
   <AriaTableHeader
-    className={cn('sticky top-14 z-10',className)}
+    className={cn('sticky top-0 z-10', className)}
     {...props}
   />
 );
-// Note: sticky column headers are applied via TableHead (th/Column) below,
-// not on thead, because react-aria renders thead without a wrapper element.
 TableHeader.displayName = 'TableHeader';
-
-// ─── TableHead (Column) ───────────────────────────────────────────────────────
 
 export const TableHead = React.forwardRef<
   HTMLTableCellElement,
@@ -69,11 +50,8 @@ export const TableHead = React.forwardRef<
   <Column
     ref={ref}
     className={cn(
-      // top-14 = 56 px: clears the sticky top bar (h-14) so the header
-      // docks immediately below it rather than disappearing behind it.
       'h-11 bg-surface px-4 text-left align-middle text-xs font-medium text-subtle',
       'whitespace-nowrap outline-none',
-      // Hairline bottom border re-painted on each sticky th so it stays visible while scrolling
       'after:absolute after:inset-x-0 after:bottom-0 after:border-b after:border-border after:content-[""]',
       '[&:has([role=checkbox])]:pr-0',
       className,
@@ -82,8 +60,6 @@ export const TableHead = React.forwardRef<
   />
 ));
 TableHead.displayName = 'TableHead';
-
-// ─── TableBody ────────────────────────────────────────────────────────────────
 
 export const TableBody = <T extends object>({
   className,
@@ -95,8 +71,6 @@ export const TableBody = <T extends object>({
   />
 );
 TableBody.displayName = 'TableBody';
-
-// ─── TableRow ─────────────────────────────────────────────────────────────────
 
 export const TableRow = React.forwardRef<
   HTMLTableRowElement,
@@ -116,8 +90,6 @@ export const TableRow = React.forwardRef<
   />
 ));
 TableRow.displayName = 'TableRow';
-
-// ─── TableCell ────────────────────────────────────────────────────────────────
 
 export const TableCell = React.forwardRef<
   HTMLTableCellElement,

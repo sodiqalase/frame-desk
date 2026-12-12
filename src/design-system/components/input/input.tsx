@@ -1,14 +1,3 @@
-// Input + Field primitives — react-aria variant.
-//
-// TextField wraps react-aria's accessibility primitives:
-//   <Field>  → groups label + input + description + error
-//   <Input>  → styled text input (renders native <input>)
-//
-// Accessibility:
-//   • Label is always associated via react-aria's internal id management
-//   • aria-invalid + aria-describedby set by TextField when validationState="invalid"
-//   • Visible focus ring on keyboard navigation
-
 import * as React from 'react';
 import {
   Input as AriaInput,
@@ -24,8 +13,6 @@ import type {
 
 import { cn } from '@/shared/lib/cn';
 
-// ─── Field (root wrapper) ─────────────────────────────────────────────────────
-
 export const Field = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & { className?: string }
@@ -34,8 +21,6 @@ export const Field = React.forwardRef<
 ));
 Field.displayName = 'Field';
 
-// ─── FieldLabel ───────────────────────────────────────────────────────────────
-
 export const FieldLabel = ({ className, ...props }: LabelProps & { className?: string }) => (
   <AriaLabel
     className={cn('text-sm font-medium text-heading', className)}
@@ -43,8 +28,6 @@ export const FieldLabel = ({ className, ...props }: LabelProps & { className?: s
   />
 );
 FieldLabel.displayName = 'FieldLabel';
-
-// ─── FieldDescription ─────────────────────────────────────────────────────────
 
 export const FieldDescription = ({ className, slot = 'description', ...props }: TextProps & { className?: string }) => (
   <Text
@@ -55,11 +38,7 @@ export const FieldDescription = ({ className, slot = 'description', ...props }: 
 );
 FieldDescription.displayName = 'FieldDescription';
 
-// ─── TextField (controlled wrapper) ──────────────────────────────────────────
-
 export { TextField };
-
-// ─── Input ────────────────────────────────────────────────────────────────────
 
 export const Input = React.forwardRef<
   HTMLInputElement,
@@ -80,9 +59,6 @@ export const Input = React.forwardRef<
   />
 ));
 Input.displayName = 'Input';
-
-// ─── SearchInput (input with leading search icon slot) ────────────────────────
-// Convenience wrapper — renders a search icon inside the input's left slot.
 
 interface SearchInputProps extends AriaInputProps {
   className?: string;

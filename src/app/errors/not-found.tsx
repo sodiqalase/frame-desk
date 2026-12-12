@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 
+import { APP_NAME } from '@/shared/constants';
+
 export const NotFound = () => {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    document.title = 'Page not found — FrameDesk';
+    document.title = `Page not found — ${APP_NAME}`;
     headingRef.current?.focus();
   }, []);
 

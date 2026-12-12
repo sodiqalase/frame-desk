@@ -1,14 +1,3 @@
-// ContentTable — renders the content list as a full <table>.
-//
-// All UI states live inside the table so the sticky header is always visible:
-//   • Loading  → skeleton rows in <tbody>
-//   • Error    → error cell spanning all columns via renderEmptyState
-//   • Empty    → empty-state cell spanning all columns via renderEmptyState
-//   • Data     → actual rows + sticky pagination bar
-//
-// React Aria's TableBody.renderEmptyState renders its output inside a <tr>
-// with a <td colSpan={columnCount}> so alignment is handled by the browser.
-
 import { Eye, FileText, MoreHorizontal } from 'lucide-react';
 
 import {
@@ -26,19 +15,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/design-system/components/dropdown-menu/dropdown-menu';
-import { contentType, processingStatus } from '@/modules/content/shared/constants';
+import { contentTypeLabels, processingStatus } from '@/modules/content/shared/constants';
 import type { ContentItem } from '@/modules/content/shared/types';
 import { ContentStatusBadge } from '../content-status-badge/content-status-badge';
 import type { ContentTableProps } from './types';
 
 const DEFAULT_SKELETON_ROWS = 10;
-
-const contentTypeLabel: Record<string, string> = {
-  [contentType.Video]:   'Video',
-  [contentType.Article]: 'Article',
-  [contentType.Podcast]: 'Podcast',
-  [contentType.Image]:   'Image',
-};
 
 const formatDate = (iso: string): string =>
   new Intl.DateTimeFormat('en-GB', {
@@ -46,8 +28,6 @@ const formatDate = (iso: string): string =>
     month: 'short',
     year: 'numeric',
   }).format(new Date(iso));
-
-// ─── Row actions ─────────────────────────────────────────────────────────────
 
 const RowActions = ({
   item,
@@ -68,8 +48,6 @@ const RowActions = ({
     </DropdownMenuContent>
   </DropdownMenu>
 );
-
-// ─── Skeleton row ─────────────────────────────────────────────────────────────
 
 const SkeletonRow = ({ index }: { index: number }) => (
   <TableRow id={`skel-${index}`} className="pointer-events-none select-none">
@@ -94,12 +72,9 @@ const SkeletonRow = ({ index }: { index: number }) => (
     <TableCell>
       <div className="h-4 w-3/4 animate-pulse rounded bg-neutral-100" aria-hidden="true" />
     </TableCell>
-    {/* Actions column — empty during skeleton */}
     <TableCell aria-hidden="true" />
   </TableRow>
 );
-
-// ─── In-body empty state ──────────────────────────────────────────────────────
 
 const EmptyBodyState = ({
   hasFilters,
@@ -128,8 +103,6 @@ const EmptyBodyState = ({
   </div>
 );
 
-// ─── In-body error state ──────────────────────────────────────────────────────
-
 const ErrorBodyState = ({ onRetry }: { onRetry: () => void }) => (
   <div
     role="alert"
@@ -144,8 +117,6 @@ const ErrorBodyState = ({ onRetry }: { onRetry: () => void }) => (
     </button>
   </div>
 );
-
-// ─── ContentTable ─────────────────────────────────────────────────────────────
 
 export const ContentTable = ({
   items,
@@ -164,9 +135,15 @@ export const ContentTable = ({
 }: ContentTableProps) => {
   const showPagination = !isLoading && !isError && items.length > 0;
 
+  const emptyState = isLoading
+    ? undefined
+    : () => {
+        if (isError) return <ErrorBodyState onRetry={onRetry} />;
+        return <EmptyBodyState hasFilters={hasFilters} onClearFilters={onClearFilters} />;
+      };
+
   return (
     <div>
-      {/* Screen-reader announcement for loading state */}
       {isLoading && (
         <span role="status" aria-live="polite" className="sr-only">
           Loading content…
@@ -183,26 +160,7 @@ export const ContentTable = ({
           <TableHead className="w-12">Action</TableHead>
         </TableHeader>
 
-        {/*
-          renderEmptyState is only set when not loading.
-          React Aria renders renderEmptyState inside a <tr><td colSpan={n}>
-          when the collection is empty (items.length === 0).
-        */}
-        <TableBody
-          renderEmptyState={
-            isLoading
-              ? undefined
-              : () =>
-                  isError ? (
-                    <ErrorBodyState onRetry={onRetry} />
-                  ) : (
-                    <EmptyBodyState
-                      hasFilters={hasFilters}
-                      onClearFilters={onClearFilters}
-                    />
-                  )
-          }
-        >
+        <TableBody renderEmptyState={emptyState}>
           {isLoading
             ? Array.from({ length: skeletonRows }, (_, i) => (
                 <SkeletonRow key={i} index={i} />
@@ -214,7 +172,6 @@ export const ContentTable = ({
                   onAction={() => onRowPress(item)}
                   className="cursor-pointer"
                 >
-                  {/* Title + thumbnail */}
                   <TableCell>
                     <div className="flex items-center gap-3">
                       {item.thumbnailUrl ? (
@@ -251,7 +208,7 @@ export const ContentTable = ({
                   </TableCell>
 
                   <TableCell className="text-muted">
-                    {contentTypeLabel[item.contentType] ?? item.contentType}
+                    {contentTypeLabels[item.contentType] ?? item.contentType}
                   </TableCell>
 
                   <TableCell>
@@ -274,7 +231,6 @@ export const ContentTable = ({
         </TableBody>
       </Table>
 
-      {/* Sticky pagination — only shown when there are rows */}
       {showPagination && (
         <div className="sticky bottom-0 z-10">
           <Pagination

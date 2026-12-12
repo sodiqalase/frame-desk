@@ -1,7 +1,3 @@
-// ProcessingStatusBanner — Scenario D.
-// Shown when processingStatus is PROCESSING, indicating the content is not yet
-// ready to publish. The Publish button is also aria-disabled in this state.
-
 import { Loader2 } from 'lucide-react';
 
 export const ProcessingStatusBanner = () => (

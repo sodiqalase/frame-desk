@@ -1,6 +1,3 @@
-// Workspace and Permissions have moved to src/shared/types.ts.
-// Import them from @/shared/types wherever needed.
-
 import type {
   ContentType,
   ProcessingStatus,
@@ -13,13 +10,12 @@ export interface ContentItem {
   workspaceId: string;
   title: string;
   thumbnailUrl: string | null;
-  /** Full-size media URL — set for VIDEO items; null for all other types. */
   mediaUrl: string | null;
   contentType: ContentType;
   publicationStatus: PublicationStatus;
   visibility: Visibility;
   processingStatus: ProcessingStatus;
-  lastUpdatedAt: string; // ISO 8601
+  lastUpdatedAt: string;
 }
 
 export interface ContentConnection {

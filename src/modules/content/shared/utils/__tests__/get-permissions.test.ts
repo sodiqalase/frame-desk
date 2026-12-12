@@ -5,7 +5,7 @@ import {
   canUnpublishContent,
   canViewContent,
 } from '../get-permissions';
-import { createPermissions } from '@/tests/factories/permissions';
+import { createPermissions } from '@/test-utils/factories/permissions';
 import { permission, role } from '@/shared/constants';
 
 describe('canViewContent', () => {

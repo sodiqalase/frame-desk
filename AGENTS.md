@@ -24,6 +24,7 @@ Read every file that applies before you start. Do not proceed from memory.
 | Writing or editing TypeScript | `.cursor/rules/typescript.mdc` |
 | Naming variables, functions or props | `.cursor/rules/variable-naming.mdc` |
 | Creating or changing components | `.cursor/rules/components.mdc` |
+| Making a component presentational or extracting logic from a component | `.cursor/rules/presentational-components.mdc` |
 | Adding or changing queries or mutations | `.cursor/rules/query-keys.mdc` |
 | Writing or changing tests | `.cursor/rules/testing.mdc` |
 

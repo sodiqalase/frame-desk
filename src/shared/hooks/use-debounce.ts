@@ -1,6 +1,3 @@
-// Generic debounce hook — returns the debounced value after `delay` ms of silence.
-// Used for search inputs to prevent a query on every keystroke.
-
 import { useState, useEffect } from 'react';
 
 export const useDebounce = <T>(value: T, delay: number): T => {

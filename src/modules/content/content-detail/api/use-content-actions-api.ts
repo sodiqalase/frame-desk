@@ -1,9 +1,9 @@
-// Publish / Unpublish mutation hooks.
-
 import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
 
 import type { MutationResult } from '@/modules/content/shared/types';
+import { UNKNOWN_ERROR_CODE, UNKNOWN_ERROR_MESSAGE } from '@/modules/content/shared/constants';
+import type { UseContentActionsApiResult } from './types';
 
 const PUBLISH_CONTENT = gql`
   mutation PublishContent($workspaceId: ID!, $contentId: ID!) {
@@ -38,12 +38,6 @@ const UNPUBLISH_CONTENT = gql`
   }
 `;
 
-interface UseContentActionsApiResult {
-  publish: (workspaceId: string, contentId: string) => Promise<MutationResult>;
-  unpublish: (workspaceId: string, contentId: string) => Promise<MutationResult>;
-  isSubmitting: boolean;
-}
-
 export const useContentActionsApi = (): UseContentActionsApiResult => {
   const [publishMutation, { loading: isPublishing }] = useMutation<{
     publishContent: MutationResult;
@@ -59,14 +53,15 @@ export const useContentActionsApi = (): UseContentActionsApiResult => {
   ): Promise<MutationResult> => {
     const result = await publishMutation({
       variables: { workspaceId, contentId },
-      refetchQueries: ['GetWorkspaceContent', 'GetContentDetail'],
+      refetchQueries: (res) =>
+        res.data?.publishContent?.success ? ['GetWorkspaceContent'] : [],
     });
     return (
       result.data?.publishContent ?? {
         success: false,
         content: null,
-        errorCode: 'UNKNOWN',
-        errorMessage: 'Unknown error',
+        errorCode: UNKNOWN_ERROR_CODE,
+        errorMessage: UNKNOWN_ERROR_MESSAGE,
       }
     );
   };
@@ -77,14 +72,15 @@ export const useContentActionsApi = (): UseContentActionsApiResult => {
   ): Promise<MutationResult> => {
     const result = await unpublishMutation({
       variables: { workspaceId, contentId },
-      refetchQueries: ['GetWorkspaceContent', 'GetContentDetail'],
+      refetchQueries: (res) =>
+        res.data?.unpublishContent?.success ? ['GetWorkspaceContent'] : [],
     });
     return (
       result.data?.unpublishContent ?? {
         success: false,
         content: null,
-        errorCode: 'UNKNOWN',
-        errorMessage: 'Unknown error',
+        errorCode: UNKNOWN_ERROR_CODE,
+        errorMessage: UNKNOWN_ERROR_MESSAGE,
       }
     );
   };
@@ -92,6 +88,8 @@ export const useContentActionsApi = (): UseContentActionsApiResult => {
   return {
     publish,
     unpublish,
+    isPublishing,
+    isUnpublishing,
     isSubmitting: isPublishing || isUnpublishing,
   };
 };

@@ -1,10 +1,11 @@
+import { APP_NAME } from '@/shared/constants';
 import { cn } from '@/shared/lib/cn';
 import type { PageLoaderProps } from './types';
 
 export const PageLoader = ({ className }: PageLoaderProps) => (
   <div
     role="status"
-    aria-label="Loading FrameDesk"
+    aria-label={`Loading ${APP_NAME}`}
     aria-live="polite"
     className={cn('flex min-h-[50vh] items-center justify-center', className)}
   >
@@ -21,7 +22,7 @@ export const PageLoader = ({ className }: PageLoaderProps) => (
         animation: 'skeleton-wave 1.8s linear infinite, pulse 1.5s ease-in-out infinite',
       }}
     >
-      FrameDesk
+      {APP_NAME}
     </span>
 
     <span className="sr-only">Loading…</span>

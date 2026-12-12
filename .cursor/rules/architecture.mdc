@@ -45,7 +45,7 @@ src/
 │   ├── config/                 # validated environment variables
 │   ├── constants.ts
 │   └── types.ts
-└── tests/
+└── test-utils/
     ├── render.tsx              # custom render with all providers
     ├── factories/              # prototype-based data factories (see testing.mdc)
     └── setup.ts
@@ -133,7 +133,7 @@ export const paths = {
 ```ts
 // ✅ cross-feature — use alias
 import { paths } from '@/app/routes/paths';
-import { createTransaction } from '@/tests/factories/transaction';
+import { createTransaction } from '@/test-utils/factories/transaction';
 
 // ✅ within a feature — use relative
 import { useContentFilter } from './hooks/use-content-filter';

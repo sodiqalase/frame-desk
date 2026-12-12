@@ -1,21 +1,3 @@
-// Select — react-aria-components primitives wrapped in design-system tokens.
-//
-// API mirrors shadcn/ui Select pattern so callers stay consistent:
-//
-//   <SelectRoot aria-label="…" selectedKey={v} onSelectionChange={onChange}>
-//     <SelectTrigger placeholder="Pick one…" />
-//     <SelectContent>
-//       <SelectItem id="a">Option A</SelectItem>
-//       <SelectItem id="b">Option B</SelectItem>
-//     </SelectContent>
-//   </SelectRoot>
-//
-// Accessibility:
-//   • Label association handled by react-aria's internal id management.
-//   • aria-invalid wired via isInvalid prop on SelectRoot.
-//   • Keyboard: Space/Enter opens; Arrow keys navigate; Escape closes.
-//   • Screen reader: announces listbox options with role="option".
-
 import * as React from 'react';
 import {
   Button,
@@ -37,8 +19,6 @@ import { ChevronDown } from 'lucide-react';
 
 import { cn } from '@/shared/lib/cn';
 
-// ─── SelectRoot ───────────────────────────────────────────────────────────────
-
 export const SelectRoot = <T extends object>({
   className,
   ...props
@@ -47,8 +27,6 @@ export const SelectRoot = <T extends object>({
 );
 SelectRoot.displayName = 'SelectRoot';
 
-// ─── SelectLabel ─────────────────────────────────────────────────────────────
-
 export const SelectLabel = ({
   className,
   ...props
@@ -56,8 +34,6 @@ export const SelectLabel = ({
   <Label className={cn('text-sm font-medium text-heading', className)} {...props} />
 );
 SelectLabel.displayName = 'SelectLabel';
-
-// ─── SelectTrigger ────────────────────────────────────────────────────────────
 
 interface SelectTriggerProps extends ButtonProps {
   placeholder?: string;
@@ -72,7 +48,6 @@ export const SelectTrigger = ({ placeholder, className, ...props }: SelectTrigge
       'hover:bg-surface-inset',
       'focus-visible:ring-2 focus-visible:ring-primary',
       'pressed:bg-surface-inset',
-      // isInvalid state: react-aria sets data-invalid on the Select root
       'group-invalid:border-error',
       'disabled:cursor-not-allowed disabled:opacity-50',
       className,
@@ -92,8 +67,6 @@ export const SelectTrigger = ({ placeholder, className, ...props }: SelectTrigge
   </Button>
 );
 SelectTrigger.displayName = 'SelectTrigger';
-
-// ─── SelectContent ────────────────────────────────────────────────────────────
 
 interface SelectContentProps extends Omit<PopoverProps, 'children'> {
   children: React.ReactNode;
@@ -118,8 +91,6 @@ export const SelectContent = ({ children, className, ...props }: SelectContentPr
 );
 SelectContent.displayName = 'SelectContent';
 
-// ─── SelectItem ───────────────────────────────────────────────────────────────
-
 export const SelectItem = ({ className, children, ...props }: ListBoxItemProps & { className?: string }) => (
   <ListBoxItem
     className={cn(
@@ -135,8 +106,6 @@ export const SelectItem = ({ className, children, ...props }: ListBoxItemProps &
   </ListBoxItem>
 );
 SelectItem.displayName = 'SelectItem';
-
-// ─── SelectErrorMessage ───────────────────────────────────────────────────────
 
 export const SelectErrorMessage = ({
   className,

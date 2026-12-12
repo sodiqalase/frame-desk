@@ -5,8 +5,7 @@ export interface ContentDetailProps {
   workspaceId: string;
   contentId: string;
   permissions: Permissions;
-  /** Called after a FORBIDDEN or PERMISSION_DENIED server response to sync the Apollo cache. */
-  refetchPermissions: () => void;
+  onPermissionForbidden: () => void;
   onClose: () => void;
 }
 

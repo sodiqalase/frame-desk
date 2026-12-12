@@ -19,21 +19,24 @@ describe('getTransactionStatus', () => {
 ```
 
 ## Custom render
-Wrap `render` in a utility that provides required providers (router, Apollo, context). Import from `@/tests/render` instead of directly from `@testing-library/react`:
+Wrap `render` in a utility that provides required providers (router, Apollo, context). Import from `@/test-utils/render` instead of directly from `@testing-library/react`:
 
 ```ts
-// src/tests/render.tsx
-const customRender = (ui: ReactElement, options?: RenderOptions) =>
-  render(ui, { wrapper: AllProviders, ...options });
+import { renderWithProviders, screen } from '@/test-utils/render';
 
-export { customRender as render };
+renderWithProviders(<ContentList />, {
+  initialPath: '/workspaces/workspace-alpha/content',
+  routePath: '/workspaces/:workspaceId/content',
+});
 ```
+
+All shared test infrastructure lives in `src/test-utils/`. Factories live in `src/test-utils/factories/`.
 
 ## Test data factories
 Use the **Prototype pattern**: define a single base prototype for each type, then expose a factory that merges overrides onto it. Never hardcode full object literals across multiple tests — a schema change then breaks every one of them individually.
 
 ```ts
-// src/tests/factories/transaction.ts
+// src/test-utils/factories/transaction.ts
 import type { Transaction } from '@/modules/transactions/shared/types';
 import { transactionStatus } from '@/modules/transactions/shared/constants';
 
@@ -60,12 +63,12 @@ const expensiveTransaction = createTransaction({ amount: 100_000 });
 const specificTransaction = createTransaction({ id: 'txn-99', amount: 500 });
 ```
 
-One factory per entity. Place factories in `src/tests/factories/<entity>.ts` so every module can import them without crossing feature boundaries.
+One factory per entity. Place factories in `src/test-utils/factories/<entity>.ts` so every module can import them without crossing feature boundaries.
 
 For nested or related entities, compose factories:
 
 ```ts
-// src/tests/factories/transaction-category.ts
+// src/test-utils/factories/transaction-category.ts
 const categoryPrototype: TransactionCategory = {
   id: 'cat-1',
   label: 'Food',

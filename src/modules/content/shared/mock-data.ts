@@ -1,15 +1,9 @@
-// Deterministic seed data for the GraphQL mock layer (T2).
-// Arrays are never mutated at runtime; mutation handlers return modified copies.
-
 import { contentType, errorCode, processingStatus, publicationStatus, visibility } from './constants';
 import type { ContentItem, MutationResult } from './types';
 import { WORKSPACE_ALPHA_ID, WORKSPACE_BETA_ID } from '@/shared/constants';
 import type { Role } from '@/shared/constants';
 import type { Permissions, Workspace } from '@/shared/types';
 import { derivePermissions } from '@/shared/utils/derive-permissions';
-
-// ─── Workspaces ───────────────────────────────────────────────────────────────
-// WORKSPACE_ALPHA_ID and WORKSPACE_BETA_ID live in @/shared/constants.
 
 export const workspaceAlpha: Workspace = {
   id: WORKSPACE_ALPHA_ID,
@@ -25,15 +19,8 @@ export const workspaceBeta: Workspace = {
 
 export const workspaces: Workspace[] = [workspaceAlpha, workspaceBeta];
 
-// ─── Permissions ──────────────────────────────────────────────────────────────
-// Delegates to the shared derivePermissions util — single source of truth.
-// Kept as a named export so the GraphQL mock layer's import path is unchanged.
 export const buildPermissions = (workspaceId: string, userRole: Role): Permissions =>
   derivePermissions(workspaceId, userRole);
-
-// ─── Seeded content — Alpha Media ─────────────────────────────────────────────
-// 20 items covering every content type, status, visibility and processing state.
-// alpha-7 is PROCESSING → used for Scenario D (processing guard).
 
 export const alphaItems: ContentItem[] = [
   {
@@ -111,7 +98,6 @@ export const alphaItems: ContentItem[] = [
   {
     id: 'alpha-7',
     workspaceId: WORKSPACE_ALPHA_ID,
-    // PROCESSING → Scenario D (processing guard prevents publish).
     title: 'Exclusive Interview: CEO Roundtable',
     thumbnailUrl: null,
     mediaUrl: null,
@@ -279,10 +265,6 @@ export const alphaItems: ContentItem[] = [
   },
 ];
 
-// ─── Seeded content — Beta Studios ────────────────────────────────────────────
-// 20 items — completely different IDs and titles from alpha.
-// beta-7 is PROCESSING → used for Scenario D in the beta workspace.
-
 export const betaItems: ContentItem[] = [
   {
     id: 'beta-1',
@@ -359,7 +341,6 @@ export const betaItems: ContentItem[] = [
   {
     id: 'beta-7',
     workspaceId: WORKSPACE_BETA_ID,
-    // PROCESSING → Scenario D (processing guard prevents publish).
     title: 'Behind the Mic: Podcast Special',
     thumbnailUrl: null,
     mediaUrl: null,
@@ -527,10 +508,6 @@ export const betaItems: ContentItem[] = [
   },
 ];
 
-// ─── Media assets ────────────────────────────────────────────────────────────
-// Short public-domain sample clips from samplelib.com (verified reachable).
-// 5 s ≈ 2.8 MB · 10 s ≈ 5.5 MB — small enough for a demo app.
-// Alternated so adjacent video items feel visually distinct.
 const VIDEO_URLS: readonly string[] = [
   'https://samplelib.com/lib/preview/mp4/sample-5s.mp4',
   'https://samplelib.com/lib/preview/mp4/sample-10s.mp4',
@@ -539,10 +516,6 @@ const VIDEO_URLS: readonly string[] = [
   'https://samplelib.com/lib/preview/mp4/sample-5s.mp4',
 ];
 
-// Assign thumbnails + media to every hand-written item.
-// picsum.photos seed-based URLs are deterministic — the same seed always
-// returns the same photo. 400×225 (16:9) works for both the table thumbnail
-// (cropped square via object-cover) and the detail preview (full-width).
 let _videoIdx = 0;
 for (const item of [...alphaItems, ...betaItems]) {
   item.thumbnailUrl = `https://picsum.photos/seed/${item.id}/400/225`;
@@ -553,10 +526,6 @@ for (const item of [...alphaItems, ...betaItems]) {
     item.mediaUrl = null;
   }
 }
-
-// ─── Generated items (pagination filler) ─────────────────────────────────────
-// Alpha items 21–30 and Beta items 21–30 bring each workspace to 30 items,
-// giving 3 pages at the default page size of 10.
 
 const contentTypeValues:  ContentItem['contentType'][]       = ['VIDEO', 'ARTICLE', 'PODCAST', 'IMAGE'];
 const statusValues:       ContentItem['publicationStatus'][] = ['DRAFT', 'PUBLISHED', 'SCHEDULED', 'ARCHIVED'];
@@ -625,20 +594,14 @@ betaItems.push(
   ),
 );
 
-// ─── Lookup map ───────────────────────────────────────────────────────────────
-
 export const workspaceItems: Readonly<Record<string, ContentItem[]>> = {
   [WORKSPACE_ALPHA_ID]: alphaItems,
   [WORKSPACE_BETA_ID]: betaItems,
 };
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-/** Returns the content item for the given workspace and content ID, or null. */
 export const findItem = (workspaceId: string, contentId: string): ContentItem | null =>
   workspaceItems[workspaceId]?.find((item) => item.id === contentId) ?? null;
 
-/** Builds a successful MutationResult containing the given item. */
 export const buildSuccessResult = (item: ContentItem): MutationResult => ({
   success: true,
   content: item,
@@ -646,7 +609,6 @@ export const buildSuccessResult = (item: ContentItem): MutationResult => ({
   errorMessage: null,
 });
 
-/** Builds a failed MutationResult with the given error code. */
 export const buildErrorResult = (code: string, message: string): MutationResult => ({
   success: false,
   content: null,
@@ -654,19 +616,16 @@ export const buildErrorResult = (code: string, message: string): MutationResult 
   errorMessage: message,
 });
 
-/** Permission-denied result — shared by all mutations that check scenario flags. */
 export const permissionDeniedResult: MutationResult = buildErrorResult(
   errorCode.PermissionDenied,
   'You do not have permission to perform this action.',
 );
 
-/** Content-not-ready result — for Scenario D (processing guard). */
 export const contentNotReadyResult: MutationResult = buildErrorResult(
   errorCode.ContentNotReady,
   'Content is still being processed and cannot be published.',
 );
 
-/** Forbidden result — backend authorization check failed (role lacks the required capability). */
 export const forbiddenResult: MutationResult = buildErrorResult(
   errorCode.Forbidden,
   'You are not authorised to perform this action.',

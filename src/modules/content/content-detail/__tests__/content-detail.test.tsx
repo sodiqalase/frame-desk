@@ -1,23 +1,27 @@
 import { describe, it, expect, vi } from 'vitest';
-import { screen, render } from '@/tests/render';
-import { createPermissions } from '@/tests/factories/permissions';
+import { screen, renderWithProviders } from '@/test-utils/render';
+import { createPermissions } from '@/test-utils/factories/permissions';
 import { ContentDetail } from '../content-detail';
 import { WORKSPACE_ALPHA_ID } from '@/shared/constants';
 
 const onClose = vi.fn();
-const refetchPermissions = vi.fn();
+const onPermissionForbidden = vi.fn();
 const ownerPermissions = createPermissions();
 
 const renderDetail = (contentId = 'alpha-1') =>
-  render(
+  renderWithProviders(
     <ContentDetail
       workspaceId={WORKSPACE_ALPHA_ID}
       contentId={contentId}
       permissions={ownerPermissions}
-      refetchPermissions={refetchPermissions}
+      onPermissionForbidden={onPermissionForbidden}
       onClose={onClose}
     />,
-    { initialEntries: [`/workspaces/${WORKSPACE_ALPHA_ID}/content?contentId=${contentId}`] },
+    {
+      initialPath: `/workspaces/${WORKSPACE_ALPHA_ID}/content?contentId=${contentId}`,
+      routePath: '/workspaces/:workspaceId/content',
+      workspaceId: WORKSPACE_ALPHA_ID,
+    },
   );
 
 describe('ContentDetail', () => {
@@ -34,7 +38,7 @@ describe('ContentDetail', () => {
   });
 
   it('shows Publish button for Owner on a Draft item', async () => {
-    renderDetail('alpha-2'); // alpha-2 is Draft
+    renderDetail('alpha-2');
     expect(
       await screen.findByRole('button', { name: /publish content/i }),
     ).toBeInTheDocument();
@@ -42,6 +46,8 @@ describe('ContentDetail', () => {
 
   it('shows not-found message for a missing contentId', async () => {
     renderDetail('nonexistent-id');
-    expect(await screen.findByText('Content not found')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Content not found', {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
   });
 });

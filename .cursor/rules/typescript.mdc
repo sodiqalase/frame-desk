@@ -107,3 +107,25 @@ import type { UserProfile } from './types';
 
 - Derive types with `Pick`, `Omit`, `Partial` or `ReturnType` instead of copying them.
 - Keep types beside the feature that owns them; move to `shared/` only when a second feature needs them.
+
+## Types always live in `types.ts`
+
+**Never declare a `type` or `interface` inside a source file** — this applies equally to `.tsx` component files, hook `.ts` files, and API `.ts` files.
+
+Every interface and type alias — whether it is a component prop, hook result, API response shape, or private internal type used by only one file — belongs in the nearest co-located `types.ts`.
+
+```ts
+// ❌ BAD — interface declared inline in a hook file
+interface UseContentListResult { items: ContentItem[]; isLoading: boolean; }
+export const useContentList = (): UseContentListResult => { ... };
+
+// ✅ GOOD — interface lives in types.ts, hook imports it
+// hooks/types.ts
+export interface UseContentListResult { items: ContentItem[]; isLoading: boolean; }
+
+// hooks/use-content-list.ts
+import type { UseContentListResult } from './types';
+export const useContentList = (): UseContentListResult => { ... };
+```
+
+See `feature-structure.mdc` for where `types.ts` files live within each folder layer (`api/`, `hooks/`, `components/<name>/`).

@@ -1,23 +1,3 @@
-// DropdownMenu — react-aria-components Menu wrapped in design-system tokens.
-//
-// Composable API:
-//
-//   <DropdownMenu>
-//     <DropdownMenuTrigger aria-label="Open menu">
-//       <MoreHorizontal className="size-4" />
-//     </DropdownMenuTrigger>
-//     <DropdownMenuContent>
-//       <DropdownMenuItem id="action-a" onAction={handleA}>Action A</DropdownMenuItem>
-//       <DropdownMenuSeparator />
-//       <DropdownMenuItem id="action-b" onAction={handleB}>Action B</DropdownMenuItem>
-//     </DropdownMenuContent>
-//   </DropdownMenu>
-//
-// Accessibility:
-//   • MenuTrigger manages aria-haspopup, aria-expanded and focus return.
-//   • Menu receives focus on open; arrow keys navigate; Escape closes.
-//   • Give the trigger a descriptive aria-label (e.g. "Actions for <item>").
-
 import * as React from 'react';
 import {
   Button,
@@ -38,12 +18,8 @@ import type {
 
 import { cn } from '@/shared/lib/cn';
 
-// ─── DropdownMenu (root) ──────────────────────────────────────────────────────
-
 export const DropdownMenu = (props: MenuTriggerProps) => <MenuTrigger {...props} />;
 DropdownMenu.displayName = 'DropdownMenu';
-
-// ─── DropdownMenuTrigger ──────────────────────────────────────────────────────
 
 export const DropdownMenuTrigger = ({
   className,
@@ -62,8 +38,6 @@ export const DropdownMenuTrigger = ({
   />
 );
 DropdownMenuTrigger.displayName = 'DropdownMenuTrigger';
-
-// ─── DropdownMenuContent ──────────────────────────────────────────────────────
 
 interface DropdownMenuContentProps<T extends object>
   extends Omit<MenuProps<T>, 'children'> {
@@ -99,8 +73,6 @@ export const DropdownMenuContent = <T extends object>({
 );
 DropdownMenuContent.displayName = 'DropdownMenuContent';
 
-// ─── DropdownMenuItem ─────────────────────────────────────────────────────────
-
 export const DropdownMenuItem = ({
   className,
   children,
@@ -120,8 +92,6 @@ export const DropdownMenuItem = ({
   </MenuItem>
 );
 DropdownMenuItem.displayName = 'DropdownMenuItem';
-
-// ─── DropdownMenuSeparator ────────────────────────────────────────────────────
 
 export const DropdownMenuSeparator = ({
   className,

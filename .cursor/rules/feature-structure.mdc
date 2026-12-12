@@ -13,19 +13,26 @@ Code is organised as **module → feature**. A module is a business domain (`tra
 ```
 src/modules/transactions/
 ├── transaction-list/
-│   ├── transaction-list.tsx          # main feature component
+│   ├── transaction-list.tsx          # main feature component — hook call + JSX only
 │   ├── __tests__/
 │   │   └── transaction-list.test.tsx
 │   ├── api/
 │   │   ├── use-transaction-list-api.ts
+│   │   ├── types.ts                  # GraphQL variables, response shapes, API hook result interfaces
 │   │   └── __tests__/
 │   │       └── use-transaction-list-api.test.ts
 │   ├── components/                   # used only by this feature
-│   │   ├── transaction-row.tsx
-│   │   └── __tests__/
-│   │       └── transaction-row.test.tsx
+│   │   └── transaction-row/
+│   │       ├── transaction-row.tsx
+│   │       ├── use-transaction-row.ts
+│   │       ├── types.ts              # TransactionRowProps, UseTransactionRowResult
+│   │       └── __tests__/
+│   │           └── transaction-row.test.tsx
 │   ├── hooks/
-│   │   ├── use-transaction-list.ts
+│   │   ├── use-transaction-list.ts   # compositor hook
+│   │   ├── use-transaction-pagination.ts
+│   │   ├── use-transaction-filters.ts
+│   │   ├── types.ts                  # UseTransactionListResult and all sub-hook result interfaces
 │   │   └── __tests__/
 │   │       └── use-transaction-list.test.ts
 │   ├── utils/
@@ -33,7 +40,7 @@ src/modules/transactions/
 │   │   └── __tests__/
 │   │       └── get-transaction-status.test.ts
 │   ├── constants.ts
-│   └── types.ts
+│   └── types.ts                      # feature-level types shared across sub-folders
 ├── add-transaction/
 ├── delete-transaction/
 └── shared/                           # used by two or more features in this module
@@ -53,13 +60,15 @@ Create a folder or file only when it has something to hold. Tests in `shared/` f
 
 ## What goes where
 
-| Folder | Contents | Naming pattern |
+| Folder / file | Contents | Naming pattern |
 |---|---|---|
 | `api/` | Data fetching and mutation hooks | `use-<name>-api.ts` |
+| `api/types.ts` | GraphQL variables and response shapes; API hook result interfaces | — |
 | `hooks/` | UI state and behaviour; server calls go through `api/` | `use-<name>.ts` |
+| `hooks/types.ts` | Result interfaces for all hooks in the folder | — |
 | `utils/` | Pure functions — no React, no side effects | `get-<name>.ts`, `format-<name>.ts` |
-| `components/` | One component per file | `<name>.tsx` |
-| `types.ts` | Types and interfaces shared within the feature | — |
+| `components/` | One component per folder; each folder has its own `types.ts` | `<name>.tsx` |
+| `types.ts` | Types and interfaces shared across sub-folders within the feature | — |
 | `constants.ts` | Fixed primitive values and `as const` objects | — |
 
 ## Constants

@@ -35,6 +35,7 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea
+.cursor/
 *.suo
 *.ntvs*
 *.njsproj
@@ -46,3 +47,8 @@ Thumbs.db
 .cache
 tmp
 docs
+
+
+# ─── AI Docs ────────────────────────────────────────────────────────────────────
+.cursor/
+

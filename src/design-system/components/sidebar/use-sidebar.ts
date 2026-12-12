@@ -1,6 +1,3 @@
-// Separated from sidebar.tsx so that file only exports React components,
-// keeping react-refresh fast-reload working correctly.
-
 import { createContext, useContext } from 'react';
 
 export interface SidebarContextValue {

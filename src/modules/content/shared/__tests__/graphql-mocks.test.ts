@@ -1,6 +1,3 @@
-// TypedDocumentNode gives result.data its shape without code generation.
-// Inline type aliases are permitted in .ts test files (components.mdc restricts .tsx only).
-
 import { ApolloClient, InMemoryCache, gql } from '@apollo/client';
 import type { TypedDocumentNode } from '@apollo/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -13,14 +10,12 @@ import {
   clearScenarioFlag,
   getMockRole,
   hasScenarioFlag,
-  mockLink,
   operationName,
   scenarioFlag,
   setMockRole,
   setScenarioFlag,
-} from '../graphql-mocks';
-
-// ─── Response shapes ──────────────────────────────────────────────────────────
+} from '@/shared/lib/graphql-mock-flags';
+import { mockLink } from '../graphql-mocks';
 
 type GetWorkspacesData = { workspaces: Workspace[] };
 
@@ -49,8 +44,6 @@ type PublishContentData = {
 };
 
 type PublishContentVars = { workspaceId: string; contentId: string };
-
-// ─── GraphQL documents (typed) ────────────────────────────────────────────────
 
 const GET_WORKSPACES: TypedDocumentNode<GetWorkspacesData, Record<string, never>> = gql`
   query GetWorkspaces {
@@ -109,8 +102,6 @@ const PUBLISH_CONTENT: TypedDocumentNode<PublishContentData, PublishContentVars>
   }
 `;
 
-// ─── Helper ───────────────────────────────────────────────────────────────────
-
 const makeClient = (): ApolloClient =>
   new ApolloClient({
     link: mockLink,
@@ -118,8 +109,6 @@ const makeClient = (): ApolloClient =>
       typePolicies: { ContentItem: { keyFields: ['id', 'workspaceId'] } },
     }),
   });
-
-// ─── Tests ────────────────────────────────────────────────────────────────────
 
 describe('graphql-mocks — scenario flag registry', () => {
   afterEach(() => {
@@ -180,7 +169,6 @@ describe('graphql-mocks — workspaceContent (AC1: workspace isolation)', () => 
     client = makeClient();
   });
 
-  // AC1: workspace-alpha returns 12 items all belonging to that workspace.
   it('returns 20 items for workspace-alpha, all with alpha- IDs', async () => {
     const result = await client.query({
       query: GET_WORKSPACE_CONTENT,
@@ -194,7 +182,6 @@ describe('graphql-mocks — workspaceContent (AC1: workspace isolation)', () => 
     });
   });
 
-  // AC1: workspace-beta returns 20 items with IDs completely different from alpha.
   it('returns 20 items for workspace-beta with different IDs from alpha', async () => {
     const alphaResult = await client.query({
       query: GET_WORKSPACE_CONTENT,
@@ -231,7 +218,6 @@ describe('graphql-mocks — workspaceContent (AC1: workspace isolation)', () => 
   });
 });
 
-// AC2: publishContent never resolves when the publish-timeout flag is set.
 describe('graphql-mocks — publishContent (AC2: timeout scenario)', () => {
   let client: ApolloClient;
 
@@ -263,7 +249,6 @@ describe('graphql-mocks — publishContent (AC2: timeout scenario)', () => {
         rejected = true;
       });
 
-    // Advance 11 s — well past the > 10 s threshold the spec requires.
     await vi.advanceTimersByTimeAsync(11_000);
 
     expect(resolved).toBe(false);
@@ -271,7 +256,6 @@ describe('graphql-mocks — publishContent (AC2: timeout scenario)', () => {
   });
 });
 
-// AC3: publishContent returns PERMISSION_DENIED when the flag is set.
 describe('graphql-mocks — publishContent (AC3: permission denied scenario)', () => {
   let client: ApolloClient;
 

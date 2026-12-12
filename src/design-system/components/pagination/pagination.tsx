@@ -1,14 +1,3 @@
-// Pagination — accessible page navigator + rows-per-page selector.
-//
-// Layout (matches reference design):
-//   [Rows per page ▾]   ←   [1] [2] [3] … [N]   →   Showing X–Y of Z
-//
-// Accessibility:
-//   • <nav aria-label="Pagination"> wraps all controls.
-//   • Current page button has aria-current="page".
-//   • Prev/Next buttons are aria-disabled when at bounds.
-//   • Rows-per-page uses the design-system SelectRoot.
-
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import {
@@ -20,27 +9,16 @@ import {
 import { useIsMobile } from '@/shared/hooks/use-is-mobile';
 import { cn } from '@/shared/lib/cn';
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 export interface PaginationProps {
-  /** Total number of items across all pages. */
   totalCount: number;
-  /** Current 1-indexed page number. */
   page: number;
-  /** Number of items shown per page. */
   pageSize: number;
-  /** Available page-size options (default: [10, 20, 50]). */
-  pageSizeOptions?: number[];
-  /** Called when the user changes the page. */
+  pageSizeOptions?: readonly number[];
   onPageChange: (page: number) => void;
-  /** Called when the user changes the page size. */
   onPageSizeChange: (pageSize: number) => void;
   className?: string;
 }
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-/** Builds the page number list with ellipsis markers. */
 const buildPageList = (currentPage: number, totalPages: number): (number | '…')[] => {
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, i) => i + 1);
@@ -59,8 +37,6 @@ const buildPageList = (currentPage: number, totalPages: number): (number | '…'
   pages.push(totalPages);
   return pages;
 };
-
-// ─── Page button ──────────────────────────────────────────────────────────────
 
 interface PageButtonProps {
   page: number;
@@ -86,15 +62,14 @@ const PageButton = ({ page, isActive, onClick }: PageButtonProps) => (
   </button>
 );
 
-// ─── Pagination ───────────────────────────────────────────────────────────────
-
-const DEFAULT_PAGE_SIZE_OPTIONS = [10, 20, 50];
+import { PAGE_SIZE_OPTIONS } from './constants';
+export { PAGE_SIZE_OPTIONS };
 
 export const Pagination = ({
   totalCount,
   page,
   pageSize,
-  pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
+  pageSizeOptions = PAGE_SIZE_OPTIONS,
   onPageChange,
   onPageSizeChange,
   className,
@@ -111,7 +86,6 @@ export const Pagination = ({
   const handlePrev = () => { if (page > 1) onPageChange(page - 1); };
   const handleNext = () => { if (page < totalPages) onPageChange(page + 1); };
 
-  // ── Rows-per-page selector (shared between both layouts) ──────────────────
   const pageSizeSelector = (
     <div className="flex items-center gap-2">
       <span className="whitespace-nowrap text-xs text-muted">Rows per page</span>
@@ -119,10 +93,6 @@ export const Pagination = ({
         aria-label="Rows per page"
         selectedKey={String(pageSize)}
         onSelectionChange={(key) => {
-          // onPageSizeChange is responsible for resetting the page to 1.
-          // Calling onPageChange(1) here as well causes a double setSearchParams
-          // race: both calls receive the same stale `prev` URL and the second
-          // overwrites the page-size update with the original URL.
           onPageSizeChange(Number(key));
         }}
       >
@@ -138,10 +108,8 @@ export const Pagination = ({
     </div>
   );
 
-  // ── Page nav controls (shared between both layouts) ───────────────────────
   const pageControls = (
     <div className="flex items-center gap-1">
-      {/* Previous */}
       <button
         type="button"
         onClick={handlePrev}
@@ -176,7 +144,6 @@ export const Pagination = ({
         ),
       )}
 
-      {/* Next */}
       <button
         type="button"
         onClick={handleNext}
@@ -194,7 +161,6 @@ export const Pagination = ({
     </div>
   );
 
-  // ── Summary text ──────────────────────────────────────────────────────────
   const summaryText = totalCount === 0
     ? 'No items'
     : `Showing ${firstItem}–${lastItem} of ${totalCount.toLocaleString()} item${totalCount !== 1 ? 's' : ''}`;
@@ -224,11 +190,9 @@ export const Pagination = ({
     >
       {pageSizeSelector}
 
-      {/* ── Page controls + summary (right) ─────── */}
       <div className="ml-auto flex flex-wrap items-center gap-3">
         {pageControls}
 
-        {/* Summary */}
         <p className="whitespace-nowrap text-xs text-muted" aria-live="polite">
           {summaryText}
         </p>
